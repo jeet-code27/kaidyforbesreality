@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button"
 import { Icon } from "@/components/ui/Icon"
 import { FEATURED_LISTING as L, RENTAL as R } from "@/data/content"
 import { selectInterest } from "@/lib/interest"
+import { cn } from "@/lib/utils"
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -87,12 +88,21 @@ export function ListingsSection() {
             </Reveal>
 
             <Reveal delay={0.15}>
-              <dl className="grid grid-cols-4 border-b border-hairline">
+              {/* 2x2 until there is room for four columns, so labels never spill out */}
+              <dl className="grid grid-cols-2 border-b border-hairline xl:grid-cols-4">
                 {L.stats.map((s, i) => (
-                  <div key={s.label} className={`py-6 ${i > 0 ? "border-l border-hairline pl-4" : ""}`}>
+                  <div
+                    key={s.label}
+                    className={cn(
+                      "min-w-0 py-6",
+                      i % 2 === 1 && "border-l border-hairline pl-5",
+                      i >= 2 && "border-t border-hairline xl:border-t-0",
+                      i > 0 && "xl:border-l xl:border-hairline xl:pl-4"
+                    )}
+                  >
                     <dd className="font-display text-4xl">{s.value}</dd>
                     <dt className="mt-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
-                      <Icon name={s.icon} className="hidden h-3.5 w-3.5 text-brass sm:block" /> {s.label}
+                      <Icon name={s.icon} className="h-3.5 w-3.5 shrink-0 text-brass" /> {s.label}
                     </dt>
                   </div>
                 ))}

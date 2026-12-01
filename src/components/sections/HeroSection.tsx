@@ -4,7 +4,7 @@ import * as React from "react"
 import Image from "next/image"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { ArrowRight, ArrowDown } from "lucide-react"
-import { ButtonLink } from "@/components/ui/Button"
+import { Button, ButtonLink } from "@/components/ui/Button"
 import { FEATURED_LISTING, HERO, HIGHLIGHTS } from "@/data/content"
 import { selectInterest } from "@/lib/interest"
 import { cn } from "@/lib/utils"
@@ -141,13 +141,9 @@ export function HeroSection() {
                   ))}
                 </select>
               </label>
-              <button
-                onClick={start}
-                className="group inline-flex items-center justify-center gap-3 bg-ink px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-brass"
-              >
+              <Button onClick={start} showArrow className="px-6 py-3.5">
                 {tab.cta}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-              </button>
+              </Button>
             </div>
           </motion.div>
         </div>

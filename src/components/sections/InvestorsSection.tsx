@@ -50,9 +50,12 @@ export function InvestorsSection() {
         {/* Featured deal figures */}
         <Reveal delay={0.1} className="mt-16 grid grid-cols-2 border-y border-hairline md:grid-cols-4">
           {FIGURES.map(([v, l], i) => (
-            <div key={l} className={`py-8 ${i > 0 ? "md:border-l md:border-hairline md:pl-8" : ""} ${i % 2 === 1 ? "border-l border-hairline pl-6 md:pl-8" : ""}`}>
-              <div className="font-display text-5xl md:text-6xl">{v}</div>
-              <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
+            <div
+              key={l}
+              className={`min-w-0 py-8 ${i % 2 === 1 ? "border-l border-hairline pl-5" : ""} ${i >= 2 ? "border-t border-hairline md:border-t-0" : ""} ${i > 0 ? "md:border-l md:border-hairline md:pl-8" : ""}`}
+            >
+              <div className="font-display text-4xl sm:text-5xl md:text-6xl">{v}</div>
+              <div className="mt-1 text-[10px] font-semibold uppercase leading-relaxed tracking-[0.2em] text-muted-foreground sm:text-[11px]">
                 {l} · 116 Lucerne St
               </div>
             </div>
