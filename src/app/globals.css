@@ -9,6 +9,10 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-secondary: var(--secondary);
+  --color-tertiary: var(--tertiary);
+  --color-quaternary: var(--quaternary);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
   --color-border: var(--border);
   --color-card: var(--card);
 
@@ -18,9 +22,34 @@
 
   --font-heading: var(--font-heading-family), system-ui, sans-serif;
   --font-body: var(--font-body-family), system-ui, sans-serif;
+  --font-serif: var(--font-serif-family), Georgia, serif;
+
+  --shadow-pop: var(--shadow-pop);
+  --shadow-pop-hover: var(--shadow-pop-hover);
+  --shadow-pop-active: var(--shadow-pop-active);
+  --shadow-pop-gold: 4px 4px 0px 0px #D4A437;
+  --shadow-pop-pink: 4px 4px 0px 0px #E0457B;
+  --shadow-pop-lg: 8px 8px 0px 0px #0B1A33;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-shine: shine 3.5s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes shine {
+  0%, 60% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
@@ -30,4 +59,26 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
   }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--navy);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Gold foil text used on dark sections */
+.text-gold-foil {
+  background: linear-gradient(100deg, #B8862B 0%, #F6D683 35%, #D4A437 55%, #FFF1C2 75%, #B8862B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

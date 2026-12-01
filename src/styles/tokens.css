@@ -1,15 +1,22 @@
-/* Brand tokens — placeholder palette, swap once the Kaidy Forbes brand is finalised */
+/* Kaidy Forbes brand tokens: navy + gold from her listing flyer, magenta pop, Shay-style hard shadows */
 :root {
-  --background:        #FFFFFF;
-  --foreground:        #0F172A;
-  --muted:             #F1F5F9;
-  --muted-foreground:  #64748B;
-  --accent:            #0F172A;
-  --accent-foreground: #FFFFFF;
-  --secondary:         #C9A227;
-  --border:            #E2E8F0;
+  --background:        #FFFBF2;
+  --foreground:        #0B1A33;
+  --muted:             #F3EEE2;
+  --muted-foreground:  #5B6478;
+  --accent:            #D4A437;
+  --accent-foreground: #0B1A33;
+  --secondary:         #E0457B;
+  --tertiary:          #F6D683;
+  --quaternary:        #7CC6B6;
+  --navy:              #0B1A33;
+  --navy-soft:         #13284D;
+  --border:            #E7DFCC;
   --card:              #FFFFFF;
   --radius-sm:         8px;
   --radius-md:         16px;
   --radius-lg:         24px;
+  --shadow-pop:        4px 4px 0px 0px #0B1A33;
+  --shadow-pop-hover:  6px 6px 0px 0px #0B1A33;
+  --shadow-pop-active: 2px 2px 0px 0px #0B1A33;
 }
