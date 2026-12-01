@@ -1,0 +1,15 @@
+/* Brand tokens — placeholder palette, swap once the Kaidy Forbes brand is finalised */
+:root {
+  --background:        #FFFFFF;
+  --foreground:        #0F172A;
+  --muted:             #F1F5F9;
+  --muted-foreground:  #64748B;
+  --accent:            #0F172A;
+  --accent-foreground: #FFFFFF;
+  --secondary:         #C9A227;
+  --border:            #E2E8F0;
+  --card:              #FFFFFF;
+  --radius-sm:         8px;
+  --radius-md:         16px;
+  --radius-lg:         24px;
+}
