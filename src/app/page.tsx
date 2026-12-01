@@ -16,11 +16,11 @@ export default function Home() {
       <Navbar />
       <main className="flex-1 overflow-x-clip">
         <HeroSection />
-        <MarqueeStrip />
         <AboutSection />
         <ListingsSection />
         <ServicesSection />
         <InvestorsSection />
+        <MarqueeStrip />
         <AreasSection />
         <ValuationSection />
         <ContactSection />

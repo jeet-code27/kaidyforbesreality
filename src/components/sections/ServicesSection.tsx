@@ -1,49 +1,46 @@
 import { ArrowUpRight } from "lucide-react"
 import { Reveal } from "@/components/ui/Reveal"
 import { SectionLabel } from "@/components/ui/SectionLabel"
-import { Icon } from "@/components/ui/Icon"
 import { SERVICES } from "@/data/content"
 
 export function ServicesSection() {
   return (
-    <section id="services" className="relative overflow-hidden py-24 md:py-32 scroll-mt-20">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="mb-16 flex flex-col items-center gap-5 text-center">
-          <Reveal>
-            <SectionLabel center>How I Can Help</SectionLabel>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="font-serif text-4xl md:text-6xl font-semibold tracking-tight">
-              What I can do <span className="italic text-gold-foil">for you</span>
+    <section id="services" className="bg-white pb-24 md:pb-36 scroll-mt-16">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <div className="mb-14 grid grid-cols-1 gap-8 border-t border-hairline pt-24 md:pt-32 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <SectionLabel index="03">How I Can Help</SectionLabel>
+            <h2 className="mt-6 font-display text-5xl font-light leading-[1.02] md:text-7xl">
+              What I can do <em className="text-brass">for you</em>
             </h2>
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Editorial list: each row fills with ink on hover */}
+        <ul className="border-t border-ink">
           {SERVICES.map((s, i) => (
-            <Reveal key={s.n} delay={(i % 3) * 0.08}>
-              <a
-                href="#contact"
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card p-8 transition-all duration-500 hover:-translate-y-2 hover:border-transparent hover:shadow-lift"
-              >
-                {/* Navy fill sweeps up on hover */}
-                <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-navy transition-transform duration-500 ease-out group-hover:scale-y-100" />
-                <span aria-hidden className="absolute -right-3 -top-6 font-serif text-[7rem] font-semibold leading-none text-navy/5 transition-colors duration-500 group-hover:text-accent/15">
-                  {s.n}
-                </span>
-                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/15 transition-all duration-500 group-hover:rotate-[-8deg] group-hover:bg-gold-foil">
-                  <Icon name={s.icon} className="h-7 w-7 text-accent-dark transition-colors group-hover:text-navy" />
-                </div>
-                <h3 className="relative mt-7 font-serif text-2xl font-semibold transition-colors duration-500 group-hover:text-white">{s.title}</h3>
-                <p className="relative mt-3 leading-relaxed text-foreground/70 transition-colors duration-500 group-hover:text-white/70">{s.body}</p>
-                <span className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-[0.15em] text-accent-dark transition-colors group-hover:text-accent-light">
-                  Let&apos;s talk
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-                </span>
-              </a>
-            </Reveal>
+            <li key={s.n}>
+              <Reveal delay={i * 0.04}>
+                <a
+                  href="#contact"
+                  className="group relative grid grid-cols-12 items-center gap-4 overflow-hidden border-b border-hairline py-8 md:py-10"
+                >
+                  <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" />
+                  <span className="relative col-span-2 font-display text-xl text-brass md:col-span-1 md:pl-4">{s.n}</span>
+                  <h3 className="relative col-span-10 font-display text-3xl font-light transition-all duration-500 group-hover:translate-x-3 group-hover:text-white md:col-span-4 md:text-4xl">
+                    {s.title}
+                  </h3>
+                  <p className="relative col-span-12 text-muted-foreground transition-colors duration-500 group-hover:text-white/70 md:col-span-6">
+                    {s.body}
+                  </p>
+                  <span className="relative col-span-1 hidden justify-end pr-4 md:flex">
+                    <ArrowUpRight className="h-6 w-6 text-ink transition-all duration-500 group-hover:rotate-45 group-hover:text-brass-light" strokeWidth={1.25} aria-hidden />
+                  </span>
+                </a>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { SectionLabel } from "@/components/ui/SectionLabel"
 import { Button } from "@/components/ui/Button"
@@ -9,10 +8,17 @@ import { Reveal } from "@/components/ui/Reveal"
 import { INVESTORS } from "@/data/content"
 import { selectInterest } from "@/lib/interest"
 
+const FIGURES = [
+  ["9%", "Cap rate"],
+  ["$1.475M", "List price"],
+  ["9", "Bedrooms"],
+  ["6", "Bathrooms"],
+]
+
 export function InvestorsSection() {
   const stepsRef = React.useRef<HTMLOListElement>(null)
-  const { scrollYProgress } = useScroll({ target: stepsRef, offset: ["start 75%", "end 55%"] })
-  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1])
+  const { scrollYProgress } = useScroll({ target: stepsRef, offset: ["start 85%", "end 60%"] })
+  const line = useTransform(scrollYProgress, [0, 1], [0, 1])
 
   function join() {
     selectInterest("Invest in property")
@@ -22,62 +28,56 @@ export function InvestorsSection() {
   }
 
   return (
-    <section id="investors" className="relative overflow-hidden bg-navy-deep py-24 md:py-32 text-white scroll-mt-20">
-      <Image src="/images/boston-skyline.jpg" alt="" aria-hidden fill sizes="100vw" className="object-cover object-bottom opacity-30" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-navy-deep via-navy-deep/90 to-navy-deep/60" />
-      <div aria-hidden className="absolute inset-0 bg-gold-grid [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-16 px-5 md:px-8 lg:grid-cols-12">
-        <div className="flex flex-col gap-7 self-start lg:sticky lg:top-28 lg:col-span-5">
-          <Reveal>
-            <SectionLabel tone="light">{INVESTORS.label}</SectionLabel>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="font-serif text-4xl md:text-6xl font-semibold leading-[1.08] tracking-tight">
-              {INVESTORS.heading} <span className="italic text-gold-foil">{INVESTORS.headingAccent}</span>
+    <section id="investors" className="bg-stone py-24 md:py-36 scroll-mt-16">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-6">
+            <SectionLabel index="04">{INVESTORS.label}</SectionLabel>
+            <h2 className="mt-6 font-display text-5xl font-light leading-[1.02] md:text-7xl">
+              {INVESTORS.heading} <em className="text-brass">{INVESTORS.headingAccent}</em>
             </h2>
           </Reveal>
-          <Reveal delay={0.1}>
-            <p className="text-lg leading-relaxed text-white/70">{INVESTORS.body}</p>
-          </Reveal>
-          <Reveal delay={0.15} className="grid max-w-md grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md">
-            {[
-              ["9%", "Cap rate"],
-              ["$1.475M", "List price"],
-              ["9 BR", "Multifamily"],
-            ].map(([v, l]) => (
-              <div key={l} className="p-4 text-center">
-                <div className="font-serif text-2xl font-semibold text-gold-foil">{v}</div>
-                <div className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">{l}</div>
-              </div>
-            ))}
-          </Reveal>
-          <Reveal delay={0.2}>
-            <Button onClick={join} showArrow>
-              {INVESTORS.cta}
-            </Button>
+          <Reveal delay={0.1} className="flex flex-col justify-end gap-8 lg:col-span-5 lg:col-start-8">
+            <p className="leading-relaxed text-muted-foreground">{INVESTORS.body}</p>
+            <div>
+              <Button onClick={join} showArrow>
+                {INVESTORS.cta}
+              </Button>
+            </div>
           </Reveal>
         </div>
 
-        <ol ref={stepsRef} className="relative flex flex-col gap-5 pl-16 lg:col-span-7">
-          <div aria-hidden className="absolute bottom-6 left-[23px] top-6 w-px bg-white/15" />
-          <motion.div aria-hidden style={{ scaleY: lineScale }} className="absolute bottom-6 left-[23px] top-6 w-px origin-top bg-accent" />
+        {/* Featured deal figures */}
+        <Reveal delay={0.1} className="mt-16 grid grid-cols-2 border-y border-hairline md:grid-cols-4">
+          {FIGURES.map(([v, l], i) => (
+            <div key={l} className={`py-8 ${i > 0 ? "md:border-l md:border-hairline md:pl-8" : ""} ${i % 2 === 1 ? "border-l border-hairline pl-6 md:pl-8" : ""}`}>
+              <div className="font-display text-5xl md:text-6xl">{v}</div>
+              <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
+                {l} · 116 Lucerne St
+              </div>
+            </div>
+          ))}
+        </Reveal>
+
+        {/* Process */}
+        <ol ref={stepsRef} className="relative mt-20 grid grid-cols-1 gap-10 md:grid-cols-5 md:gap-6">
+          <div aria-hidden className="absolute left-0 right-0 top-[11px] hidden h-px bg-hairline md:block" />
+          <motion.div aria-hidden style={{ scaleX: line }} className="absolute left-0 right-0 top-[11px] hidden h-px origin-left bg-brass md:block" />
           {INVESTORS.steps.map((s, i) => (
             <motion.li
               key={s.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.05 }}
-              className="group relative"
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: i * 0.1 }}
+              className="relative"
             >
-              <span className="absolute -left-16 top-5 flex h-12 w-12 items-center justify-center rounded-full border border-accent/50 bg-navy-deep font-serif text-xl font-semibold text-accent-light transition-colors duration-300 group-hover:bg-gold-foil group-hover:text-navy">
-                {String(i + 1).padStart(2, "0")}
+              <span className="relative z-10 flex h-6 w-6 items-center justify-center rounded-full border border-brass bg-stone">
+                <span className="h-2 w-2 rounded-full bg-brass" />
               </span>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md transition-all duration-300 group-hover:border-accent/40 group-hover:bg-white/[0.08]">
-                <h3 className="font-serif text-2xl font-semibold">{s.title}</h3>
-                <p className="mt-2 text-white/65">{s.body}</p>
-              </div>
+              <p className="mt-6 font-display text-lg text-brass">Step {String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-1 font-display text-3xl">{s.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
             </motion.li>
           ))}
         </ol>

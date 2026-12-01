@@ -1,21 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { FloatingCall } from "@/components/ui/FloatingCall";
 
-const body = Plus_Jakarta_Sans({
+const display = Cormorant_Garamond({
+  variable: "--font-display-family",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+});
+
+const body = Manrope({
   variable: "--font-body-family",
   subsets: ["latin"],
 });
 
-const serif = Playfair_Display({
-  variable: "--font-serif-family",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-});
-
 export const viewport: Viewport = {
-  themeColor: "#0B1A33",
+  themeColor: "#FFFFFF",
 };
 
 export const metadata: Metadata = {
@@ -47,10 +48,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${body.variable} ${serif.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         {children}
         <FloatingCall />

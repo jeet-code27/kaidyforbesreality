@@ -1,31 +1,27 @@
-import { MapPin } from "lucide-react"
 import { Reveal } from "@/components/ui/Reveal"
 import { SectionLabel } from "@/components/ui/SectionLabel"
 import { AREAS } from "@/data/content"
 
 export function AreasSection() {
   return (
-    <section className="relative overflow-hidden bg-muted py-24 md:py-28" aria-labelledby="areas-heading">
-      <div className="mx-auto max-w-7xl px-5 md:px-8 text-center">
+    <section className="bg-white py-24 md:py-32" aria-labelledby="areas-heading">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <Reveal>
-          <SectionLabel center>Areas Served</SectionLabel>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h2 id="areas-heading" className="mt-5 font-serif text-3xl md:text-5xl font-semibold tracking-tight">
-            {AREAS.heading} <span className="italic text-gold-foil">{AREAS.headingAccent}</span>
+          <SectionLabel>Areas Served</SectionLabel>
+          <h2 id="areas-heading" className="mt-6 max-w-3xl font-display text-4xl font-light leading-[1.05] md:text-6xl">
+            {AREAS.heading} <em className="text-brass">{AREAS.headingAccent}</em>
           </h2>
         </Reveal>
-        <ul className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-14 flex flex-wrap items-baseline gap-x-6 gap-y-2">
           {AREAS.towns.map((t, i) => (
-            <li key={t}>
+            <li key={t} className="flex items-baseline gap-6">
               <Reveal delay={i * 0.06}>
-                <div className="group flex h-full flex-col items-center gap-3 rounded-2xl border border-border bg-card px-4 py-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent hover:shadow-soft">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 transition-colors group-hover:bg-gold-foil">
-                    <MapPin className="h-5 w-5 text-accent-dark group-hover:text-navy" aria-hidden />
-                  </span>
-                  <span className="font-serif text-lg font-semibold">{t}</span>
-                </div>
+                <span className="group relative inline-block cursor-default font-display text-4xl font-light text-ink/35 transition-colors duration-500 hover:text-ink md:text-6xl">
+                  {t}
+                  <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-brass transition-transform duration-500 group-hover:scale-x-100" />
+                </span>
               </Reveal>
+              {i < AREAS.towns.length - 1 && <span className="font-display text-3xl text-brass md:text-5xl">/</span>}
             </li>
           ))}
         </ul>

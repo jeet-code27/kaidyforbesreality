@@ -1,17 +1,12 @@
-/* Kaidy Forbes brand tokens: luxury real estate. Deep navy + gold foil, from her listing flyer and signature logo. */
+/* Kaidy Forbes brand tokens: light luxury. White and stone, ink-black type, muted brass accents. */
 :root {
-  --background:        #FAF7F0;
-  --foreground:        #0B1A33;
-  --muted:             #F1ECE1;
-  --muted-foreground:  #5E6779;
-  --accent:            #C9A14A;
-  --accent-light:      #E8CB80;
-  --accent-dark:       #A47F2C;
-  --accent-foreground: #0B1A33;
-  --navy:              #0B1A33;
-  --navy-deep:         #060F21;
-  --navy-soft:         #14284A;
-  --rose:              #C2185B;
-  --border:            #E4DCCB;
-  --card:              #FFFFFF;
+  --background:        #FFFFFF;
+  --stone:             #F4F1EB;
+  --stone-dark:        #E9E4DA;
+  --foreground:        #141414;
+  --muted-foreground:  #6E6A63;
+  --brass:             #A8854E;
+  --brass-light:       #CDB07A;
+  --hairline:          #E3DDD2;
+  --ink:               #141414;
 }
