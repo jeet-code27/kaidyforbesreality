@@ -1,12 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
+import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { FloatingCall } from "@/components/ui/FloatingCall";
-
-const heading = Outfit({
-  variable: "--font-heading-family",
-  subsets: ["latin"],
-});
 
 const body = Plus_Jakarta_Sans({
   variable: "--font-body-family",
@@ -54,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${heading.variable} ${body.variable} ${serif.variable} h-full antialiased`}
+      className={`${body.variable} ${serif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}

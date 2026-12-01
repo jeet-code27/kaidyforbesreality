@@ -1,195 +1,201 @@
+"use client"
+
 import Image from "next/image"
-import { CalendarCheck, CircleCheck, FileText, KeyRound, MapPin } from "lucide-react"
+import { motion } from "framer-motion"
+import { CalendarCheck, Check, Expand, FileText, KeyRound, MapPin } from "lucide-react"
 import { Reveal } from "@/components/ui/Reveal"
 import { SectionLabel } from "@/components/ui/SectionLabel"
 import { Badge } from "@/components/ui/Badge"
-import { ButtonLink } from "@/components/ui/Button"
+import { Button } from "@/components/ui/Button"
 import { Icon } from "@/components/ui/Icon"
 import { FEATURED_LISTING as L, RENTAL as R } from "@/data/content"
+import { selectInterest } from "@/lib/interest"
+
+function goContact(interest: string, message: string) {
+  selectInterest(interest)
+  const msg = document.querySelector<HTMLTextAreaElement>("#contact textarea[name=message]")
+  if (msg) msg.value = message
+  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
+}
 
 export function ListingsSection() {
   return (
-    <section id="listings" className="py-24 bg-muted border-y-2 border-foreground relative overflow-hidden scroll-mt-20">
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.05]"
-        style={{ backgroundImage: "radial-gradient(#0B1A33 1px, transparent 1px)", backgroundSize: "24px 24px" }}
-      />
-      <div className="container mx-auto px-4 md:px-6 relative">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-          <Reveal className="flex flex-col gap-4">
-            <SectionLabel color="pink">Listings</SectionLabel>
-            <h2 className="font-heading text-4xl md:text-5xl font-extrabold tracking-tight">
-              Properties I&apos;m <span className="font-serif italic">representing</span>
+    <section id="listings" className="relative overflow-hidden bg-muted py-24 md:py-32 scroll-mt-20">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <Reveal className="flex flex-col gap-5">
+            <SectionLabel>Listings</SectionLabel>
+            <h2 className="font-serif text-4xl md:text-6xl font-semibold tracking-tight">
+              Properties I&apos;m <span className="italic text-gold-foil">representing</span>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="text-lg text-muted-foreground max-w-md">
-              An income property in Boston for investors, and a move-in-ready rental for your next home.
+            <p className="max-w-md text-lg text-muted-foreground">
+              An income property in Boston for investors, and a rental ready for your next move.
             </p>
           </Reveal>
         </div>
 
         {/* Featured sale listing */}
         <Reveal>
-          <article className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] bg-card border-4 border-foreground rounded-3xl overflow-hidden shadow-pop-lg">
-            <div className="relative min-h-[320px] lg:min-h-full group overflow-hidden border-b-4 lg:border-b-0 lg:border-r-4 border-foreground">
+          <article className="group grid grid-cols-1 overflow-hidden rounded-[2rem] bg-card shadow-lift lg:grid-cols-12">
+            <div className="relative min-h-[340px] overflow-hidden lg:col-span-7 lg:min-h-[560px]">
               <Image
                 src={L.image}
                 alt={`Front of ${L.address}, ${L.city}, a three-story multifamily`}
                 fill
-                sizes="(max-width: 1024px) 100vw, 640px"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 1024px) 100vw, 720px"
+                className="object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/10 to-transparent" />
-              <div className="absolute top-5 left-5 flex flex-wrap gap-2">
-                <Badge color="gold">{L.tag}</Badge>
-                <Badge color="pink">{L.stats[3].value} Cap Rate</Badge>
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/10 to-transparent" />
+              <div className="absolute left-5 top-5 flex flex-wrap gap-2">
+                <Badge color="gold">For Sale</Badge>
+                <Badge color="glass">Investment · {L.stats[3].value} Cap</Badge>
               </div>
-              <div className="absolute bottom-5 left-5 right-5 text-white">
+              <a
+                href={L.flyer}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View the full listing flyer"
+                className="absolute right-5 top-5 inline-flex items-center gap-2 rounded-full bg-white/15 p-2.5 sm:px-3.5 sm:py-2 text-xs font-bold text-white backdrop-blur-md transition-colors hover:bg-white/25"
+              >
+                <Expand className="h-3.5 w-3.5" aria-hidden /> <span className="hidden sm:inline">View flyer</span>
+              </a>
+              <div className="absolute bottom-6 left-6 right-6 text-white">
                 <p className="flex items-center gap-1.5 text-sm font-semibold text-white/80">
                   <MapPin className="h-4 w-4 text-accent" aria-hidden /> {L.neighborhood}, Boston
                 </p>
-                <h3 className="font-heading text-3xl md:text-4xl font-extrabold">{L.address}</h3>
-                <p className="font-semibold">{L.city}</p>
+                <h3 className="mt-1 font-serif text-4xl md:text-5xl font-semibold">{L.address}</h3>
+                <p className="font-semibold text-white/80">{L.city}</p>
               </div>
             </div>
 
-            <div className="p-6 md:p-10 flex flex-col gap-6">
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <p className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">{L.headline}</p>
-                  <p className="font-heading text-4xl md:text-5xl font-extrabold tracking-tight">{L.price}</p>
-                </div>
-                <span className="rounded-md border-2 border-foreground bg-tertiary px-3 py-1 text-sm font-bold">
-                  MLS # {L.mls}
-                </span>
+            <div className="flex flex-col gap-7 p-7 md:p-10 lg:col-span-5">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent-dark">{L.headline}</p>
+                <p className="mt-2 font-serif text-5xl font-semibold tracking-tight">{L.price}</p>
+                <p className="mt-2 text-sm font-semibold text-muted-foreground">MLS # {L.mls}</p>
               </div>
 
-              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <dl className="grid grid-cols-4 divide-x divide-border rounded-2xl border border-border">
                 {L.stats.map((s) => (
-                  <div
-                    key={s.label}
-                    className="rounded-xl border-2 border-foreground bg-background p-3 text-center hover:bg-accent transition-colors"
-                  >
-                    <Icon name={s.icon} className="h-6 w-6 mx-auto text-foreground" />
-                    <dd className="font-heading text-2xl font-extrabold mt-1">{s.value}</dd>
-                    <dt className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{s.label}</dt>
+                  <div key={s.label} className="flex flex-col items-center px-1 py-4 text-center">
+                    <Icon name={s.icon} className="h-5 w-5 text-accent-dark" />
+                    <dd className="mt-1.5 font-serif text-2xl font-semibold">{s.value}</dd>
+                    <dt className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{s.label}</dt>
                   </div>
                 ))}
               </dl>
 
-              <ul className="flex flex-col gap-2.5">
-                {L.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3 font-medium">
-                    <CircleCheck className="h-5 w-5 text-accent shrink-0 mt-0.5 fill-navy" aria-hidden />
+              <ul className="flex flex-col gap-3">
+                {L.features.map((f, i) => (
+                  <motion.li
+                    key={f}
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.2 + i * 0.08 }}
+                    className="flex items-start gap-3 font-medium text-foreground/80"
+                  >
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy">
+                      <Check className="h-3 w-3 text-accent" aria-hidden />
+                    </span>
                     {f}
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
 
-              <div className="flex flex-wrap gap-3 pt-2 mt-auto">
-                <ButtonLink href="#contact" showArrow>
-                  <CalendarCheck className="h-4 w-4 inline -mt-0.5 mr-1" aria-hidden />
-                  Request a Private Showing
-                </ButtonLink>
-                <ButtonLink href="#contact" variant="secondary">
-                  <FileText className="h-4 w-4 inline -mt-0.5 mr-1" aria-hidden />
-                  Get the Rent Roll
-                </ButtonLink>
+              <div className="mt-auto flex flex-wrap gap-3">
+                <Button
+                  onClick={() => goContact("Invest in property", `I'd like a private showing of ${L.address} (MLS # ${L.mls}).`)}
+                >
+                  <CalendarCheck className="h-4 w-4" aria-hidden /> Request a Showing
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => goContact("Invest in property", `Please send me the rent roll for ${L.address} (MLS # ${L.mls}).`)}
+                >
+                  <FileText className="h-4 w-4" aria-hidden /> Get the Rent Roll
+                </Button>
               </div>
             </div>
           </article>
         </Reveal>
 
-        {/* Rental + flyer */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-8 mt-10">
-          <Reveal delay={0.05}>
-            <article className="h-full bg-navy text-white border-4 border-foreground rounded-3xl p-6 md:p-10 shadow-pop-gold relative overflow-hidden">
-              <div aria-hidden className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-accent/20 blur-2xl" />
-              <div className="relative flex flex-col gap-6">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <Badge color="mint">
-                    <KeyRound className="h-3.5 w-3.5" aria-hidden /> {R.tag}
-                  </Badge>
-                  <span className="text-sm text-white/60 font-semibold">Photos coming soon</span>
+        {/* Rental */}
+        <Reveal delay={0.05} className="mt-10">
+          <article className="relative grid grid-cols-1 overflow-hidden rounded-[2rem] bg-navy text-white shadow-lift lg:grid-cols-12">
+            <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden bg-navy-deep lg:col-span-5">
+              <div aria-hidden className="absolute inset-0 bg-gold-grid" />
+              <div aria-hidden className="absolute h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
+              <div className="relative flex flex-col items-center gap-3 text-center">
+                <span className="flex h-20 w-20 items-center justify-center rounded-full border border-accent/40 bg-white/5">
+                  <KeyRound className="h-9 w-9 text-accent-light" aria-hidden />
+                </span>
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/50">Photos coming soon</p>
+              </div>
+              <div className="absolute left-5 top-5">
+                <Badge color="rose">For Rent</Badge>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-7 p-7 md:p-10 lg:col-span-7">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <h3 className="font-serif text-3xl md:text-4xl font-semibold">{R.title}</h3>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {R.stats.map((s) => (
+                      <span key={s.label} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-sm font-semibold">
+                        <Icon name={s.icon} className="h-4 w-4 text-accent" /> {s.value} {s.label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <p>
+                  <span className="font-serif text-5xl font-semibold text-gold-foil">{R.price}</span>
+                  <span className="ml-1 text-white/60">{R.period}</span>
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                <div>
+                  <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-accent-light">Included</h4>
+                  <ul className="flex flex-col gap-3">
+                    {R.amenities.map((a) => (
+                      <li key={a.label} className="flex items-center gap-3 text-white/85">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5">
+                          <Icon name={a.icon} className="h-4 w-4 text-accent" />
+                        </span>
+                        {a.label}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
                 <div>
-                  <h3 className="font-heading text-3xl font-extrabold">{R.title}</h3>
-                  <p className="mt-1">
-                    <span className="font-heading text-5xl font-extrabold text-gold-foil">{R.price}</span>
-                    <span className="text-white/70 font-semibold ml-1">{R.period}</span>
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-3">
-                  {R.stats.map((s) => (
-                    <div key={s.label} className="flex items-center gap-2 rounded-full border-2 border-accent px-4 py-2 font-bold">
-                      <Icon name={s.icon} className="h-5 w-5 text-accent" /> {s.value} {s.label}
-                    </div>
-                  ))}
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div>
-                    <h4 className="text-sm font-bold uppercase tracking-[0.2em] text-accent mb-3">Included</h4>
-                    <ul className="flex flex-col gap-2">
-                      {R.amenities.map((a) => (
-                        <li key={a.label} className="flex items-center gap-2.5 text-white/90">
-                          <Icon name={a.icon} className="h-4 w-4 text-accent" /> {a.label}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold uppercase tracking-[0.2em] text-accent mb-3">Utilities</h4>
-                    <ul className="flex flex-col gap-2">
-                      {R.utilities.map((u) => (
-                        <li key={u.label} className="flex items-center gap-2.5 text-white/90">
+                  <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-accent-light">Utilities</h4>
+                  <ul className="flex flex-col gap-3">
+                    {R.utilities.map((u) => (
+                      <li key={u.label} className="flex items-center gap-3 text-white/85">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5">
                           <Icon name={u.icon} className="h-4 w-4 text-accent" />
-                          <span>
-                            <span className="font-bold">{u.label}:</span> {u.who}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <ButtonLink href="#contact" variant="light" showArrow>
-                    Schedule a Viewing
-                  </ButtonLink>
+                        </span>
+                        <span>
+                          <span className="font-semibold text-white">{u.label}</span> · {u.who}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-            </article>
-          </Reveal>
 
-          <Reveal delay={0.12}>
-            <a
-              href={L.flyer}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block h-full bg-card border-4 border-foreground rounded-3xl overflow-hidden shadow-pop hover:-rotate-1 hover:scale-[1.02] transition-transform duration-300"
-            >
-              <div className="relative aspect-[1199/1312]">
-                <Image
-                  src={L.flyer}
-                  alt={`Listing flyer for ${L.address}, ${L.city}`}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 480px"
-                  className="object-cover"
-                />
+              <div>
+                <Button onClick={() => goContact("Rent a home", `I'd like to view the ${R.price}/month 3-bedroom rental.`)} showArrow>
+                  Schedule a Viewing
+                </Button>
               </div>
-              <div className="px-5 py-4 border-t-4 border-foreground flex items-center justify-between font-bold">
-                View the full listing flyer
-                <span className="transition-transform group-hover:translate-x-1" aria-hidden>
-                  →
-                </span>
-              </div>
-            </a>
-          </Reveal>
-        </div>
+            </div>
+          </article>
+        </Reveal>
       </div>
     </section>
   )

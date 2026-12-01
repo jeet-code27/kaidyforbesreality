@@ -1,33 +1,45 @@
-import { Calculator } from "lucide-react"
+"use client"
+
+import Image from "next/image"
+import { Home } from "lucide-react"
 import { Reveal } from "@/components/ui/Reveal"
-import { ButtonLink } from "@/components/ui/Button"
+import { Button } from "@/components/ui/Button"
 import { VALUATION } from "@/data/content"
+import { selectInterest } from "@/lib/interest"
 
 export function ValuationSection() {
+  function go() {
+    selectInterest("Get a home valuation")
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
+  }
+
   return (
-    <section className="py-24" aria-labelledby="valuation-heading">
-      <div className="container mx-auto px-4 md:px-6">
+    <section className="py-24 md:py-32" aria-labelledby="valuation-heading">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
-          <div className="relative bg-accent border-4 border-foreground rounded-3xl p-8 md:p-14 shadow-pop-lg overflow-hidden">
-            <div
+          <div className="relative overflow-hidden rounded-[2rem] bg-navy p-8 text-white shadow-lift md:p-16">
+            <Image
+              src="/images/116-lucerne-st-boston.jpg"
+              alt=""
               aria-hidden
-              className="absolute inset-0 opacity-15"
-              style={{ backgroundImage: "radial-gradient(#0B1A33 1.5px, transparent 1.5px)", backgroundSize: "22px 22px" }}
+              fill
+              sizes="(max-width: 1280px) 100vw, 1200px"
+              className="object-cover opacity-20 animate-ken-burns"
             />
-            <div aria-hidden className="absolute -right-10 -bottom-10 w-64 h-64 rounded-full bg-white/30 border-4 border-foreground" />
-            <div className="relative grid grid-cols-1 md:grid-cols-[auto_1fr_auto] gap-8 items-center">
-              <div className="hidden md:flex w-24 h-24 rounded-2xl bg-navy border-2 border-foreground items-center justify-center rotate-[-6deg] shadow-[4px_4px_0px_0px_#FFFFFF]">
-                <Calculator className="h-12 w-12 text-accent" aria-hidden />
-              </div>
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/40" />
+            <div className="relative grid grid-cols-1 items-center gap-10 md:grid-cols-[1fr_auto]">
               <div>
-                <h2 id="valuation-heading" className="font-heading text-3xl md:text-5xl font-extrabold tracking-tight text-navy">
-                  {VALUATION.heading}
+                <span className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-foil">
+                  <Home className="h-7 w-7 text-navy" aria-hidden />
+                </span>
+                <h2 id="valuation-heading" className="font-serif text-3xl md:text-5xl font-semibold tracking-tight">
+                  What&apos;s your home <span className="italic text-gold-foil">worth today?</span>
                 </h2>
-                <p className="mt-3 text-lg text-navy/80 max-w-2xl font-medium">{VALUATION.body}</p>
+                <p className="mt-4 max-w-2xl text-lg text-white/70">{VALUATION.body}</p>
               </div>
-              <ButtonLink href="#contact" variant="dark" showArrow className="justify-self-start">
+              <Button onClick={go} showArrow className="justify-self-start">
                 {VALUATION.cta}
-              </ButtonLink>
+              </Button>
             </div>
           </div>
         </Reveal>

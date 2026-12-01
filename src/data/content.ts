@@ -28,13 +28,19 @@ export const NAV_LINKS = [
 
 export const HERO = {
   badge: "REALTOR® · Keller Williams Elite · Massachusetts",
-  greeting: "Hi, I'm",
-  name: "Kaidy Forbes.",
-  h2: "Your Massachusetts agent for buying, selling, renting and investing.",
+  greeting: "Hi, I'm Kaidy Forbes.",
+  h1: "Buy, sell, rent & invest",
+  h1Accent: "across Massachusetts.",
   body: "I'm licensed to sell real estate across Massachusetts, working out of Taunton with Keller Williams Elite. I list homes, help buyers find the right one, place tenants in rentals, and bring investors income-producing properties like my current Boston multifamily at a 9% cap rate.",
   ctaPrimary: { label: "See My Listings", href: "#listings" },
   ctaSecondary: { label: "Get In Touch", href: "#contact" },
-  floatingCard: { kicker: "Featured listing", value: "9% Cap Rate", sub: "116 Lucerne St, Boston" },
+  intents: [
+    { label: "Buy", cta: "Find My Home", interest: "Buy a home", message: "I'm looking to buy a home in {area}." },
+    { label: "Sell", cta: "Value My Home", interest: "Sell my home", message: "I'm thinking about selling my home in {area}." },
+    { label: "Rent", cta: "See Rentals", interest: "Rent a home", message: "I'm looking for a rental in {area}." },
+    { label: "Invest", cta: "Show Me Deals", interest: "Invest in property", message: "I'm looking for investment property in {area}." },
+  ],
+  areas: ["Anywhere in Massachusetts", "Boston", "Dorchester", "Taunton", "Plainville", "Bristol County"],
 }
 
 export const MARQUEE = [

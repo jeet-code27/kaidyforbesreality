@@ -4,7 +4,7 @@ import { FOOTER, NAV_LINKS, SITE } from "@/data/content"
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-white border-t-4 border-accent relative overflow-hidden">
+    <footer className="bg-navy text-white border-t border-accent/30 relative overflow-hidden">
       <div
         aria-hidden
         className="absolute inset-0 opacity-[0.06]"
@@ -14,7 +14,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div className="flex flex-col gap-5">
             <Image
-              src="/images/kaidy-forbes-signature.jpg"
+              src="/images/kaidy-forbes-logo.png"
               alt="Kaidy Forbes, REALTOR"
               width={280}
               height={73}
@@ -24,16 +24,16 @@ export function Footer() {
               Buying, selling, renting and investing across Massachusetts with straight numbers and a plan.
             </p>
             <Image
-              src="/images/kw-elite-logo.jpg"
+              src="/images/kw-elite-logo.png"
               alt="Keller Williams Elite"
               width={340}
-              height={160}
-              className="h-auto w-32 rounded-md"
+              height={142}
+              className="h-auto w-32"
             />
           </div>
 
           <div>
-            <h3 className="font-heading font-bold text-accent uppercase tracking-[0.2em] text-sm mb-4">Explore</h3>
+            <h3 className="font-body font-bold text-accent uppercase tracking-[0.25em] text-xs mb-4">Explore</h3>
             <ul className="flex flex-col gap-2">
               {NAV_LINKS.map((l) => (
                 <li key={l.name}>
@@ -46,7 +46,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-heading font-bold text-accent uppercase tracking-[0.2em] text-sm mb-4">Reach Kaidy</h3>
+            <h3 className="font-body font-bold text-accent uppercase tracking-[0.25em] text-xs mb-4">Reach Kaidy</h3>
             <ul className="flex flex-col gap-3 text-white/80">
               <li>
                 <a href={SITE.phoneHref} className="flex items-center gap-2 hover:text-accent">

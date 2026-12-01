@@ -2,7 +2,6 @@ import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
 import { HeroSection } from "@/components/sections/HeroSection"
 import { MarqueeStrip } from "@/components/sections/MarqueeStrip"
-import { HighlightsSection } from "@/components/sections/HighlightsSection"
 import { AboutSection } from "@/components/sections/AboutSection"
 import { ListingsSection } from "@/components/sections/ListingsSection"
 import { ServicesSection } from "@/components/sections/ServicesSection"
@@ -18,7 +17,6 @@ export default function Home() {
       <main className="flex-1 overflow-x-clip">
         <HeroSection />
         <MarqueeStrip />
-        <HighlightsSection />
         <AboutSection />
         <ListingsSection />
         <ServicesSection />
