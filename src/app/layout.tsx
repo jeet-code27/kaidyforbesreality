@@ -20,6 +20,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kaidyforbesreality.vercel.app"),
   title: {
     default: "Kaidy Forbes | REALTOR® in Massachusetts · Keller Williams Elite",
     template: "%s | Kaidy Forbes Realty",
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     siteName: "Kaidy Forbes Realty",
     title: "Kaidy Forbes | REALTOR® in Massachusetts",
     description: "Buying, selling, renting and investing across Massachusetts with Keller Williams Elite.",
-    images: [{ url: "/images/kaidy-forbes-portrait-office.webp", alt: "Kaidy Forbes, REALTOR" }],
+    images: [{ url: "/images/kaidy-forbes-portrait-suit.webp", alt: "Kaidy Forbes, REALTOR" }],
   },
 };
 

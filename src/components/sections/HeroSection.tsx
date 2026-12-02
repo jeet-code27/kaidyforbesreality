@@ -152,7 +152,7 @@ export function HeroSection() {
         <div className="relative min-h-[70svh] overflow-hidden lg:col-span-6 lg:min-h-0">
           <motion.div style={{ y: imgY }} className="absolute inset-0 -top-[6%] h-[112%]">
             <Image
-              src="/images/kaidy-forbes-portrait-office.webp"
+              src="/images/kaidy-forbes-portrait-suit.webp"
               alt="Kaidy Forbes, REALTOR with Keller Williams Elite"
               fill
               preload
