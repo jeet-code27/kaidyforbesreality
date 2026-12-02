@@ -157,7 +157,7 @@ export function HeroSection() {
               fill
               preload
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-[50%_20%] animate-slow-zoom"
+              className="object-cover object-[50%_0%] origin-top animate-slow-zoom"
             />
           </motion.div>
           {/* Curtain reveal */}
