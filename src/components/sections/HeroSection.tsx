@@ -30,7 +30,7 @@ function Line({ children, delay, className }: { children: React.ReactNode; delay
 export function HeroSection() {
   const ref = React.useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
-  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"])
+  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "-8%"])
 
   const [tab, setTab] = React.useState<(typeof HERO.intents)[number]>(HERO.intents[0])
   const [area, setArea] = React.useState<string>(HERO.areas[0])
@@ -150,16 +150,19 @@ export function HeroSection() {
 
         {/* Image column, full bleed to the right edge */}
         <div className="relative min-h-[70svh] overflow-hidden lg:col-span-6 lg:min-h-0">
-          <motion.div style={{ y: imgY }} className="absolute inset-0 -top-[6%] h-[112%]">
-            <Image
-              src="/images/kaidy-forbes-portrait-suit.webp"
-              alt="Kaidy Forbes, REALTOR with Keller Williams Elite"
-              fill
-              preload
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-[50%_0%] origin-top animate-slow-zoom"
-            />
-          </motion.div>
+          {/* On desktop the photo starts below the fixed navbar so her face is never hidden behind it */}
+          <div className="absolute inset-x-0 bottom-0 top-0 overflow-hidden lg:top-[88px]">
+            <motion.div style={{ y: imgY }} className="absolute inset-x-0 top-0 h-[112%]">
+              <Image
+                src="/images/kaidy-forbes-portrait-suit.webp"
+                alt="Kaidy Forbes, REALTOR with Keller Williams Elite"
+                fill
+                preload
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-[50%_0%] origin-top animate-slow-zoom"
+              />
+            </motion.div>
+          </div>
           {/* Curtain reveal */}
           <motion.div
             aria-hidden
