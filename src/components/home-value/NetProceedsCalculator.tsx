@@ -37,10 +37,10 @@ export function NetProceedsCalculator() {
 
   const slices: Slice[] = [
     { key: "net", label: "Your net proceeds", value: Math.max(net, 0), color: "var(--gold)" },
-    { key: "payoff", label: "Mortgage payoff", value: payoff, color: "var(--navy)" },
-    { key: "commission", label: `Commission (${commission}%)`, value: commissionAmt, color: "var(--navy-soft)" },
-    { key: "excise", label: "MA deed excise", value: excise, color: "#6B7A99" },
-    { key: "fees", label: "Attorney & closing fees", value: fees, color: "#A9B3C7" },
+    { key: "payoff", label: "Mortgage payoff", value: payoff, color: "#F8F3EA" },
+    { key: "commission", label: `Commission (${commission}%)`, value: commissionAmt, color: "#8FA6D6" },
+    { key: "excise", label: "MA deed excise", value: excise, color: "#5E74A3" },
+    { key: "fees", label: "Attorney & closing fees", value: fees, color: "#D4A99A" },
     { key: "credits", label: "Credits & repairs", value: credits, color: "var(--gold-dark)" },
   ]
   const total = slices.reduce((s, x) => s + x.value, 0) || 1
@@ -133,11 +133,11 @@ function Row({ label, value, swatch, strong }: { label: string; value: number; s
   return (
     <div className="flex items-center justify-between border-b border-white/10 py-2.5 text-sm">
       <dt className={cn("flex items-center gap-3", strong ? "font-semibold text-white" : "text-white/70")}>
-        <span className="h-2.5 w-2.5 rounded-full" style={{ background: swatch ?? "transparent", boxShadow: swatch ? undefined : "inset 0 0 0 1px rgba(255,255,255,0.4)" }} aria-hidden />
+        <span className="h-2.5 w-2.5 rounded-full" style={{ background: swatch ?? "transparent", boxShadow: swatch ? "0 0 0 2px rgba(255,255,255,0.12)" : "inset 0 0 0 1px rgba(255,255,255,0.4)" }} aria-hidden />
         {label}
       </dt>
       <dd className={cn("[font-variant-numeric:tabular-nums]", strong ? "font-semibold" : "text-white/85")}>
-        {value < 0 ? `− ${usd(-value)}` : usd(value)}
+        {value < 0 || Object.is(value, -0) ? `− ${usd(Math.abs(value))}` : usd(value)}
       </dd>
     </div>
   )
