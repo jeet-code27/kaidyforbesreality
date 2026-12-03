@@ -20,7 +20,7 @@ export function PageHero({
   aside?: React.ReactNode
 }) {
   return (
-    <section id="top" className="relative overflow-hidden bg-navy pt-[88px] text-white">
+    <section id="top" className="relative overflow-clip bg-navy pt-[88px] text-white">
       {/* Soft light from the top-left, like the mood board backgrounds */}
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,var(--navy-soft),transparent_60%)]" />
       <GoldArc className="-right-40 -top-40 h-[34rem] w-[34rem] opacity-70" />

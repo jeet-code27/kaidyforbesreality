@@ -265,7 +265,7 @@ export const ABOUT_PAGE = {
       { icon: "building", title: "Investors", body: "Multifamily and income property with the numbers run first.", href: "/services#invest" },
       { icon: "key", title: "Renters", body: "Apartments and houses, with help on applications and leases.", href: "/services#rent" },
       { icon: "clipboard", title: "Landlords", body: "Rent pricing, marketing, showings and tenant screening.", href: "/services#lease" },
-      { icon: "calculator", title: "Curious homeowners", body: "A free valuation to see what your home is worth today.", href: "/services#value" },
+      { icon: "calculator", title: "Curious homeowners", body: "A free valuation to see what your home is worth today.", href: "/home-value" },
     ],
   },
   brokerage: {
@@ -460,4 +460,110 @@ export const SERVICES_PAGE = {
       },
     ],
   },
+}
+
+/* ------------------------------------------------------------------ */
+/* Home value page                                                     */
+/* ------------------------------------------------------------------ */
+
+export const HOME_VALUE = {
+  meta: {
+    title: "Free Home Valuation in Massachusetts",
+    description:
+      "What's your home worth? Get a free, no-obligation home valuation from Kaidy Forbes, REALTOR® at Keller Williams Elite, based on recent comparable sales near you. Sale and rental value for Taunton, Boston and all of Massachusetts.",
+  },
+  hero: {
+    eyebrow: "Free Home Valuation",
+    lead: "What's your home",
+    accent: "worth?",
+    body: "Answer a few quick questions and I'll prepare a valuation based on real sales near you, not an algorithm's guess.",
+    points: ["Free and no obligation", "Based on comparable sales near you", "Sale price, rent price, or both"],
+  },
+  towns: ["Taunton", "Boston", "Dorchester", "Plainville", "Raynham", "Norton", "Attleboro", "Brockton", "Fall River", "New Bedford", "Mansfield", "Easton"],
+  propertyTypes: [
+    { value: "Single-family", icon: "house", hint: "Detached home" },
+    { value: "Condo", icon: "building", hint: "Unit in a building" },
+    { value: "Multi-family", icon: "buildings", hint: "2 to 4+ units" },
+    { value: "Townhouse", icon: "townhouse", hint: "Attached home" },
+    { value: "Land", icon: "land", hint: "Lot or acreage" },
+    { value: "Other", icon: "other", hint: "Mixed use and more" },
+  ],
+  conditions: [
+    { value: "Needs work", hint: "Repairs or updates needed" },
+    { value: "Average", hint: "Lived-in, well kept" },
+    { value: "Updated", hint: "Some recent upgrades" },
+    { value: "Fully renovated", hint: "Move-in ready, like new" },
+  ],
+  upgrades: ["Kitchen", "Bathrooms", "Roof", "Windows", "Heating / AC", "Flooring", "Fresh paint", "Finished basement", "Solar", "Deck / patio"],
+  goals: [
+    { value: "Sale price", hint: "I'm thinking about selling" },
+    { value: "Rental price", hint: "I may rent it out" },
+    { value: "Both", hint: "Show me my options" },
+  ],
+  timelines: ["As soon as possible", "1 to 3 months", "3 to 6 months", "6 to 12 months", "Just curious"],
+  contactMethods: ["Call", "Text", "Email"],
+  steps: [
+    {
+      icon: "clipboard",
+      title: "Tell me about your home",
+      body: "Address, size, condition and upgrades. It takes about two minutes.",
+    },
+    {
+      icon: "search",
+      title: "I pull the comparable sales",
+      body: "Recent sales and active listings near you, adjusted for your home's size, condition and updates.",
+    },
+    {
+      icon: "key",
+      title: "You get your valuation",
+      body: "A price range with the comps behind it, plus a rent estimate if you asked for one. Then we talk through your options.",
+    },
+  ],
+  compare: {
+    label: "Why not just an online estimate?",
+    heading: "An algorithm can't",
+    headingAccent: "walk through your door.",
+    online: [
+      "Can't see your renovations or upgrades",
+      "Relies on public records that may be out of date",
+      "Treats every home on the street the same",
+      "No rental analysis for landlords and investors",
+    ],
+    kaidy: [
+      "Accounts for the condition and upgrades you describe",
+      "Built from recent sales and listings near you",
+      "Comes with a pricing strategy, not just a number",
+      "Includes rent value if you're thinking of renting",
+    ],
+  },
+  calculator: {
+    label: "Seller Net Sheet",
+    heading: "What would you",
+    headingAccent: "walk away with?",
+    body: "Plug in your own numbers to estimate what you'd net from a sale. Everything here is adjustable.",
+    disclaimer:
+      "For illustration only, not a quote. Commissions are negotiable and the figures shown are example defaults. Massachusetts deed excise is estimated at the standard $4.56 per $1,000 of sale price; some counties differ. Your attorney's settlement statement is the final word.",
+  },
+  faq: [
+    {
+      q: "Is the valuation really free?",
+      a: "Yes. It's free and there's no obligation to list your home with me or with anyone.",
+    },
+    {
+      q: "How is this different from an online estimate?",
+      a: "Online estimates are calculated from public records. I look at recent sales and listings near you and adjust for your home's condition and upgrades, which an algorithm can't see.",
+    },
+    {
+      q: "Do you need to come to my house?",
+      a: "No. I can prepare a valuation from the details you share. If you'd like a more precise number, we can schedule a walk-through.",
+    },
+    {
+      q: "Can you value a multifamily or rental property?",
+      a: "Yes. For multifamily and rentals I'll also look at rents, so you can see both the sale value and the income side.",
+    },
+    {
+      q: "What happens after I send my details?",
+      a: "I'll reach out within one business day by your preferred method to confirm a few details, then send your valuation and walk you through it.",
+    },
+  ],
 }

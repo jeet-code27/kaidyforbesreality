@@ -87,19 +87,57 @@
   color: transparent;
 }
 
-/* Mood-board headline: clean sans with a gold serif-italic accent word */
-.mood-heading {
-  font-family: var(--font-body);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.04;
+/* Mood-board headline: clean sans with a gold serif-italic accent word.
+   In the components layer so colour/size utilities on the element always win. */
+@layer components {
+  .mood-heading {
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+  }
+  .mood-accent {
+    font-family: var(--font-display);
+    font-size: 1.14em;
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: normal;
+    line-height: 0.9;
+    padding-right: 0.08em;
+  }
 }
-.mood-accent {
-  font-family: var(--font-display);
-  font-size: 1.14em;
-  font-weight: 600;
-  font-style: italic;
-  letter-spacing: normal;
-  line-height: 0.9;
-  padding-right: 0.08em;
+
+/* Gold-filled range slider used by the seller net sheet */
+.kf-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold) var(--pct, 50%), var(--hairline) var(--pct, 50%));
+  cursor: pointer;
+}
+.kf-range:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+.kf-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--navy);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px var(--gold), 0 6px 14px -4px rgba(15, 29, 56, 0.6);
+  transition: transform 0.2s;
+}
+.kf-range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+.kf-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--navy);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px var(--gold);
 }

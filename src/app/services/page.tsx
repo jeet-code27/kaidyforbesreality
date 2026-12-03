@@ -9,6 +9,7 @@ import { ContactSection } from "@/components/sections/ContactSection"
 import { Reveal } from "@/components/ui/Reveal"
 import { Icon } from "@/components/ui/Icon"
 import { InterestLink } from "@/components/ui/InterestLink"
+import { ButtonLink } from "@/components/ui/Button"
 import { GoldArc, GoldRule } from "@/components/ui/GoldArc"
 import { Eyebrow, MoodTitle } from "@/components/ui/MoodTitle"
 import { FEATURED_LISTING, SERVICES, SERVICES_PAGE, SITE } from "@/data/content"
@@ -80,9 +81,9 @@ export default function ServicesPage() {
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/75">{valuation.body}</p>
             </Reveal>
             <Reveal delay={0.1} className="flex lg:col-span-5 lg:justify-end">
-              <InterestLink interest={valuation.interest} variant="gold" showArrow>
+              <ButtonLink href="/home-value" variant="gold" showArrow>
                 {valuation.cta}
-              </InterestLink>
+              </ButtonLink>
             </Reveal>
           </div>
         </section>

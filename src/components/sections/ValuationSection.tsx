@@ -4,19 +4,13 @@ import * as React from "react"
 import Image from "next/image"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { Reveal } from "@/components/ui/Reveal"
-import { Button } from "@/components/ui/Button"
+import { ButtonLink } from "@/components/ui/Button"
 import { VALUATION } from "@/data/content"
-import { selectInterest } from "@/lib/interest"
 
 export function ValuationSection() {
   const ref = React.useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] })
   const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"])
-
-  function go() {
-    selectInterest("Get a home valuation")
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
-  }
 
   return (
     <section ref={ref} className="relative overflow-hidden py-28 md:py-44" aria-labelledby="valuation-heading">
@@ -32,9 +26,9 @@ export function ValuationSection() {
             What&apos;s your home <em className="mood-accent text-gold-foil">worth today?</em>
           </h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">{VALUATION.body}</p>
-          <Button onClick={go} showArrow className="mt-9">
+          <ButtonLink href="/home-value" showArrow className="mt-9">
             {VALUATION.cta}
-          </Button>
+          </ButtonLink>
         </Reveal>
       </div>
     </section>

@@ -23,7 +23,7 @@ export function MoodTitle({
   className?: string
 }) {
   const sizes = {
-    xl: "text-[2.75rem] sm:text-6xl xl:text-[5.25rem]",
+    xl: "text-[2.35rem] min-[400px]:text-[2.6rem] sm:text-6xl xl:text-[5.25rem]",
     lg: "text-4xl sm:text-5xl xl:text-6xl",
     md: "text-3xl sm:text-4xl",
   }

@@ -29,7 +29,7 @@ export function ServicesSection() {
             <li key={s.n}>
               <Reveal delay={i * 0.04}>
                 <Link
-                  href={`/services#${s.slug}`}
+                  href={s.slug === "value" ? "/home-value" : `/services#${s.slug}`}
                   className="group relative grid grid-cols-12 items-center gap-4 overflow-hidden border-b border-hairline py-8 md:py-10"
                 >
                   <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" />
