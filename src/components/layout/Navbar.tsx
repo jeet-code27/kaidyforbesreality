@@ -44,7 +44,7 @@ export function Navbar() {
           />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-10" aria-label="Main">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-10" aria-label="Main">
           {NAV_LINKS.map((link) => {
             const active = link.href === pathname
             return (
@@ -53,7 +53,7 @@ export function Navbar() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "link-underline pb-1 text-[12px] font-semibold uppercase tracking-[0.22em] hover:text-ink",
+                  "link-underline whitespace-nowrap pb-1 text-[11px] font-semibold uppercase tracking-[0.2em] hover:text-ink xl:text-[12px] xl:tracking-[0.22em]",
                   active ? "bg-size-[100%_1px] text-ink" : "text-ink/80"
                 )}
               >

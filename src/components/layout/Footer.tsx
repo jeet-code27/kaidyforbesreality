@@ -18,7 +18,7 @@ export function Footer() {
           <div className="md:col-span-3">
             <h3 className="mb-5 font-body text-[11px] font-semibold uppercase tracking-[0.3em] text-brass-light">Explore</h3>
             <ul className="flex flex-col gap-3">
-              {[...NAV_LINKS, { name: "Home Value", href: "/home-value" }].map((l) => (
+              {NAV_LINKS.map((l) => (
                 <li key={l.name}>
                   <Link href={l.href} className="link-underline text-white/75 hover:text-white">
                     {l.name}

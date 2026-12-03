@@ -22,6 +22,7 @@ export const NAV_LINKS = [
   { name: "About", href: "/about" },
   { name: "Listings", href: "/#listings" },
   { name: "Services", href: "/services" },
+  { name: "Home Value", href: "/home-value" },
   { name: "Investors", href: "/#investors" },
   { name: "Contact", href: "#contact" },
 ]
