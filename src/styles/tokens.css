@@ -1,12 +1,22 @@
-/* Kaidy Forbes brand tokens: light luxury. White and stone, ink-black type, muted brass accents. */
+/* Kaidy Forbes brand tokens, matched to the approved Instagram mood board:
+   deep navy type and surfaces, warm gold accents, soft cream backgrounds. */
 :root {
   --background:        #FFFFFF;
-  --stone:             #F4F1EB;
-  --stone-dark:        #E9E4DA;
-  --foreground:        #141414;
-  --muted-foreground:  #6E6A63;
-  --brass:             #A8854E;
-  --brass-light:       #CDB07A;
-  --hairline:          #E3DDD2;
-  --ink:               #141414;
+  --stone:             #F8F3EA;
+  --stone-dark:        #EFE5D2;
+  --foreground:        #0F1D38;
+  --muted-foreground:  #5B6275;
+  --brass:             #A47F3C;
+  --brass-light:       #E7CC8F;
+  --hairline:          #E6DCC8;
+  --ink:               #0F1D38;
+
+  /* Instagram mood board: deep navy, warm gold, soft cream */
+  --navy:              #0F1D38;
+  --navy-deep:         #0A1429;
+  --navy-soft:         #1B2C4F;
+  --gold:              #C9A15A;
+  --gold-light:        #E7CC8F;
+  --gold-dark:         #A47F3C;
+  --cream:             #F8F3EA;
 }

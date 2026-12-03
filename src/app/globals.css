@@ -11,6 +11,13 @@
   --color-brass-light: var(--brass-light);
   --color-hairline: var(--hairline);
   --color-ink: var(--ink);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-soft: var(--navy-soft);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-cream: var(--cream);
 
   --font-display: var(--font-display-family), Georgia, serif;
   --font-body: var(--font-body-family), system-ui, sans-serif;
@@ -70,4 +77,29 @@
 }
 .link-underline:hover {
   background-size: 100% 1px;
+}
+
+/* Gold foil text, as in the Instagram mood board headlines */
+.text-gold-foil {
+  background: linear-gradient(100deg, var(--gold-dark) 0%, var(--gold) 35%, var(--gold-light) 55%, var(--gold) 75%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Mood-board headline: clean sans with a gold serif-italic accent word */
+.mood-heading {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+.mood-accent {
+  font-family: var(--font-display);
+  font-size: 1.14em;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: normal;
+  line-height: 0.9;
+  padding-right: 0.08em;
 }

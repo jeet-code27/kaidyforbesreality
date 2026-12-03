@@ -8,8 +8,8 @@ export function AreasSection() {
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <Reveal>
           <SectionLabel>Areas Served</SectionLabel>
-          <h2 id="areas-heading" className="mt-6 max-w-3xl font-display text-4xl font-light leading-[1.05] md:text-6xl">
-            {AREAS.heading} <em className="text-brass">{AREAS.headingAccent}</em>
+          <h2 id="areas-heading" className="mt-6 max-w-3xl mood-heading text-4xl md:text-5xl">
+            {AREAS.heading} <em className="mood-accent text-gold-foil">{AREAS.headingAccent}</em>
           </h2>
         </Reveal>
         <ul className="mt-14 flex flex-wrap items-baseline gap-x-6 gap-y-2">

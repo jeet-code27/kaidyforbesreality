@@ -43,8 +43,8 @@ export function AboutSection() {
 
         <div className="flex flex-col justify-end lg:col-span-7">
           <Reveal>
-            <h2 className="font-display text-5xl font-light leading-[1.02] md:text-7xl">
-              {ABOUT.heading} <em className="text-brass">{ABOUT.headingAccent}.</em>
+            <h2 className="mood-heading text-4xl sm:text-5xl xl:text-6xl">
+              {ABOUT.heading} <em className="mood-accent text-gold-foil">{ABOUT.headingAccent}.</em>
             </h2>
           </Reveal>
 
@@ -80,8 +80,8 @@ export function AboutSection() {
             <ButtonLink href="#contact" showArrow>
               Work With Kaidy
             </ButtonLink>
-            <ButtonLink href={SITE.phoneHref} variant="text">
-              Call {SITE.phone}
+            <ButtonLink href="/about" variant="text" showArrow>
+              More About Kaidy
             </ButtonLink>
           </Reveal>
         </div>

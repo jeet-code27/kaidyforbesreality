@@ -4,7 +4,7 @@ import * as React from "react"
 import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-type Variant = "solid" | "outline" | "light" | "text"
+type Variant = "solid" | "outline" | "light" | "gold" | "outlineLight" | "text"
 
 /*
  * Hover effects, all CSS-driven except the pointer tracking:
@@ -15,12 +15,14 @@ type Variant = "solid" | "outline" | "light" | "text"
  */
 
 const base =
-  "group/btn relative isolate inline-flex items-center justify-center gap-3 overflow-hidden text-[13px] font-semibold uppercase tracking-[0.2em] transition-[color,box-shadow] duration-500 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2"
+  "group/btn relative isolate inline-flex whitespace-nowrap items-center justify-center gap-3 overflow-hidden text-[13px] font-semibold uppercase tracking-[0.2em] transition-[color,box-shadow] duration-500 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2"
 
 const variants: Record<Variant, string> = {
   solid: "bg-ink px-8 py-4 text-white hover:text-ink hover:shadow-[0_18px_40px_-18px_rgba(168,133,78,0.9)]",
   outline: "border border-ink px-8 py-4 text-ink hover:text-white",
   light: "bg-white px-8 py-4 text-ink hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)]",
+  gold: "bg-gold px-8 py-4 text-navy-deep hover:shadow-[0_18px_40px_-18px_rgba(201,161,90,0.9)]",
+  outlineLight: "border border-white/40 px-8 py-4 text-white hover:text-navy-deep",
   text: "py-2 text-ink",
 }
 
@@ -28,6 +30,8 @@ const fills: Record<Variant, string | null> = {
   solid: "bg-brass",
   outline: "bg-ink",
   light: "bg-brass-light",
+  gold: "bg-gold-light",
+  outlineLight: "bg-white",
   text: null,
 }
 

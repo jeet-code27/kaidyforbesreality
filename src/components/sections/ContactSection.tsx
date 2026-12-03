@@ -56,8 +56,8 @@ export function ContactSection() {
         <div className="lg:col-span-5">
           <Reveal>
             <SectionLabel index="05">{CONTACT.label}</SectionLabel>
-            <h2 className="mt-6 font-display text-5xl font-light leading-[1.02] md:text-7xl">
-              {CONTACT.heading} <em className="text-brass">{CONTACT.headingAccent}</em>
+            <h2 className="mt-6 mood-heading text-4xl sm:text-5xl xl:text-6xl">
+              {CONTACT.heading} <em className="mood-accent text-gold-foil">{CONTACT.headingAccent}</em>
             </h2>
             <p className="mt-6 leading-relaxed text-muted-foreground">{CONTACT.body}</p>
           </Reveal>

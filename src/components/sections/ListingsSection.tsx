@@ -28,8 +28,8 @@ export function ListingsSection() {
         <div className="mb-16 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
             <SectionLabel index="02">Listings</SectionLabel>
-            <h2 className="mt-6 font-display text-5xl font-light leading-[1.02] md:text-7xl">
-              Properties I&apos;m <em className="text-brass">representing</em>
+            <h2 className="mt-6 mood-heading text-4xl sm:text-5xl xl:text-6xl">
+              Properties I&apos;m <em className="mood-accent text-gold-foil">representing</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9">

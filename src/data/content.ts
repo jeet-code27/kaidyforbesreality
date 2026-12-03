@@ -19,10 +19,10 @@ export const SITE = {
 }
 
 export const NAV_LINKS = [
-  { name: "About", href: "#about" },
-  { name: "Listings", href: "#listings" },
-  { name: "Services", href: "#services" },
-  { name: "Investors", href: "#investors" },
+  { name: "About", href: "/about" },
+  { name: "Listings", href: "/#listings" },
+  { name: "Services", href: "/services" },
+  { name: "Investors", href: "/#investors" },
   { name: "Contact", href: "#contact" },
 ]
 
@@ -122,36 +122,42 @@ export const RENTAL = {
 export const SERVICES = [
   {
     n: "01",
+    slug: "buy",
     title: "Buy a Home",
     body: "Pre-approval guidance, on- and off-market search, showings, offer strategy and negotiation through closing.",
     icon: "search",
   },
   {
     n: "02",
+    slug: "sell",
     title: "Sell Your Home",
     body: "A pricing plan based on recent sales, listing photos and video, MLS exposure through Keller Williams, and offer review.",
     icon: "house",
   },
   {
     n: "03",
+    slug: "invest",
     title: "Invest in Multifamily",
     body: "Income properties with real numbers: rent rolls, cap rate, cash flow and lead paint compliance checked up front.",
     icon: "building",
   },
   {
     n: "04",
+    slug: "rent",
     title: "Rent a Home",
     body: "Apartment and house rentals with help on applications, move-in costs and lease terms.",
     icon: "key",
   },
   {
     n: "05",
+    slug: "lease",
     title: "Lease Your Property",
     body: "For landlords: rent pricing, marketing the unit, showings and tenant screening.",
     icon: "clipboard",
   },
   {
     n: "06",
+    slug: "value",
     title: "Free Home Valuation",
     body: "Find out what your home could sell or rent for today, with comparable sales from your street.",
     icon: "calculator",
@@ -203,4 +209,255 @@ export const CONTACT = {
 
 export const FOOTER = {
   disclaimer: "Each Keller Williams office is independently owned and operated. Equal Housing Opportunity.",
+}
+
+/* ------------------------------------------------------------------ */
+/* About page                                                          */
+/* ------------------------------------------------------------------ */
+
+export const ABOUT_PAGE = {
+  meta: {
+    title: "About Kaidy Forbes",
+    description:
+      "Meet Kaidy Forbes, a Massachusetts REALTOR® with Keller Williams Elite based in Taunton, helping clients buy, sell, rent and invest from Bristol County to Boston.",
+  },
+  hero: {
+    eyebrow: "About Kaidy",
+    lead: "Meet",
+    accent: "Kaidy Forbes",
+    body: "A Massachusetts REALTOR® based in Taunton, helping people buy, sell, rent and invest from Bristol County to Boston.",
+  },
+  story: {
+    label: "My Story",
+    heading: "Real estate, explained in",
+    headingAccent: "plain numbers.",
+    body: [
+      "I'm Kaidy Forbes, a licensed REALTOR® with Keller Williams Elite. I work out of Taunton and help clients all over Massachusetts, from first apartments and first homes to multifamily buildings in Boston.",
+      "My approach is simple. Before you make a decision, you should know what a home is worth, what it will rent for and what it will really cost to own. I put those numbers in front of you early, so every offer, list price and lease is a choice you understand.",
+      "Whether you're buying your first home, selling the one you raised your family in, or adding an income property to your portfolio, you get one point of contact who keeps the process moving.",
+    ],
+  },
+  pillars: [
+    {
+      icon: "house",
+      title: "Local expertise",
+      body: "Licensed statewide and based in Taunton, with active work from Bristol County to Dorchester and Boston.",
+    },
+    {
+      icon: "calculator",
+      title: "Clear guidance",
+      body: "Comparable sales, rent estimates and cost-to-own numbers up front, explained in plain language.",
+    },
+    {
+      icon: "key",
+      title: "Real results",
+      body: "A plan built around your goals, and a steady hand from the first call to closing day.",
+    },
+  ],
+  clients: {
+    label: "Who I Help",
+    heading: "From rentals to",
+    headingAccent: "investments.",
+    body: "Real estate solutions that grow with you.",
+    items: [
+      { icon: "search", title: "First-time buyers", body: "Pre-approval to keys, with every step explained.", href: "/services#buy" },
+      { icon: "house", title: "Home sellers", body: "A pricing plan and marketing that shows your home at its best.", href: "/services#sell" },
+      { icon: "building", title: "Investors", body: "Multifamily and income property with the numbers run first.", href: "/services#invest" },
+      { icon: "key", title: "Renters", body: "Apartments and houses, with help on applications and leases.", href: "/services#rent" },
+      { icon: "clipboard", title: "Landlords", body: "Rent pricing, marketing, showings and tenant screening.", href: "/services#lease" },
+      { icon: "calculator", title: "Curious homeowners", body: "A free valuation to see what your home is worth today.", href: "/services#value" },
+    ],
+  },
+  brokerage: {
+    label: "My Brokerage",
+    heading: "Backed by",
+    headingAccent: "Keller Williams Elite.",
+    body: [
+      "I'm affiliated with Keller Williams Elite in Plainville. That means my listings get full MLS exposure, my clients benefit from a wide professional network, and there's an experienced office behind every transaction.",
+      "You still work directly with me, from the first conversation to the closing table.",
+    ],
+  },
+  lifestyle: {
+    lead: "More than a home.",
+    accent: "A lifestyle you'll love.",
+    body: "Tell me where you want to be, and I'll help you find the way there.",
+  },
+}
+
+/* ------------------------------------------------------------------ */
+/* Services page                                                       */
+/* ------------------------------------------------------------------ */
+
+export const SERVICES_PAGE = {
+  meta: {
+    title: "Real Estate Services in Massachusetts",
+    description:
+      "Buy, sell, rent or invest in Massachusetts with Kaidy Forbes, REALTOR® at Keller Williams Elite. Buyer representation, listing strategy, multifamily investing, rentals, landlord leasing and free home valuations.",
+  },
+  hero: {
+    eyebrow: "Services",
+    lead: "Buy, Sell or",
+    accent: "Invest",
+    tail: "in Massachusetts.",
+    body: "Homes, investments and rentals, all in one place.",
+    pillars: ["Local expertise.", "Clear guidance.", "Real results."],
+  },
+  details: [
+    {
+      slug: "buy",
+      n: "01",
+      label: "Buy a Home",
+      lead: "Your next move",
+      accent: "starts here.",
+      intro: "Whether it's your first home or your next one, I'll help you set a budget, find the right place and negotiate a deal you feel good about.",
+      stepsTitle: "Steps to buying your home",
+      steps: [
+        { icon: "search", title: "Plan your goals", body: "We talk budget, timing and must-haves, and I connect you with a lender for pre-approval." },
+        { icon: "house", title: "Find the right home", body: "On- and off-market search, private showings and video tours, with comparable sales on every home you like." },
+        { icon: "key", title: "Close with confidence", body: "Offer strategy, negotiation, inspection and appraisal, coordinated until you have the keys." },
+      ],
+      includes: [
+        "Pre-approval guidance and lender introductions",
+        "On- and off-market home search",
+        "Private showings and video walk-throughs",
+        "Offer strategy and negotiation",
+        "Inspection, appraisal and closing coordination",
+      ],
+      interest: "Buy a home",
+      cta: "Start My Home Search",
+    },
+    {
+      slug: "sell",
+      n: "02",
+      label: "Sell Your Home",
+      lead: "Thinking about",
+      accent: "selling?",
+      intro: "Let's maximize your home's value. You'll get a pricing plan based on real sales nearby, marketing that shows your home at its best, and a clear read on every offer.",
+      stepsTitle: "How I sell your home",
+      steps: [
+        { icon: "calculator", title: "Price it right", body: "A pricing plan built from recent comparable sales on and around your street." },
+        { icon: "sparkles", title: "Prepare and market", body: "Prep advice, professional photos and video, and full MLS exposure through Keller Williams." },
+        { icon: "clipboard", title: "Negotiate and close", body: "Offer review, terms that protect you, and coordination all the way to closing." },
+      ],
+      includes: [
+        "Comparative market analysis",
+        "Pre-listing preparation advice",
+        "Professional listing photos and video",
+        "MLS and Keller Williams network exposure",
+        "Offer review and negotiation",
+      ],
+      interest: "Sell my home",
+      cta: "Plan My Sale",
+    },
+    {
+      slug: "invest",
+      n: "03",
+      label: "Invest in Multifamily",
+      lead: "Invest in",
+      accent: "Boston real estate.",
+      intro: "Build long-term wealth with the right opportunities. I'll walk you through the income, the expenses and the upside before you make an offer.",
+      stepsTitle: "How we find your next investment",
+      steps: [
+        { icon: "search", title: "Consult", body: "Your budget, timeline and goals: first multifamily, rental income or a long-term hold." },
+        { icon: "chart", title: "Run the numbers", body: "Rent rolls, comparable sales, cap rate and monthly cash flow on every property you consider." },
+        { icon: "key", title: "Tour, negotiate and close", body: "Private or video tours, offer terms and inspections handled for you through closing." },
+      ],
+      includes: [
+        "Rent roll and expense review",
+        "Cap rate and cash flow analysis",
+        "Lead paint compliance checked up front",
+        "Video tours for out-of-town buyers",
+        "Coordination with your lender, attorney and inspector",
+      ],
+      interest: "Invest in property",
+      cta: "Join My Investor List",
+    },
+    {
+      slug: "rent",
+      n: "04",
+      label: "Rent a Home",
+      lead: "Find your",
+      accent: "next rental.",
+      intro: "Apartments and houses for rent across Massachusetts, with help on applications, move-in costs and lease terms so there are no surprises.",
+      stepsTitle: "How I help renters",
+      steps: [
+        { icon: "search", title: "Search", body: "Tell me your budget, area and move-in date, and I'll line up rentals that fit." },
+        { icon: "clipboard", title: "Apply", body: "Help putting together a strong application and understanding move-in costs." },
+        { icon: "key", title: "Move in", body: "Lease terms reviewed with you before you sign, then the keys." },
+      ],
+      includes: [
+        "Rental search by budget and area",
+        "Showings that fit your schedule",
+        "Application help",
+        "Move-in cost breakdown",
+        "Lease review before you sign",
+      ],
+      interest: "Rent a home",
+      cta: "Find My Rental",
+    },
+    {
+      slug: "lease",
+      n: "05",
+      label: "Lease Your Property",
+      lead: "Lease your",
+      accent: "property.",
+      intro: "For landlords: I'll price your rent, market the unit, run the showings and screen applicants, so you get a qualified tenant without the legwork.",
+      stepsTitle: "How I lease your unit",
+      steps: [
+        { icon: "calculator", title: "Price the rent", body: "A rent price based on comparable rentals in your area." },
+        { icon: "sparkles", title: "Market and show", body: "Listing photos, online exposure and showings handled for you." },
+        { icon: "clipboard", title: "Screen and sign", body: "Applicant screening and a lease ready for a qualified tenant." },
+      ],
+      includes: [
+        "Rental pricing analysis",
+        "Listing photos and online marketing",
+        "Showings and applicant follow-up",
+        "Tenant screening",
+        "Lease preparation",
+      ],
+      interest: "Lease my property",
+      cta: "Lease My Property",
+    },
+  ],
+  valuation: {
+    slug: "value",
+    n: "06",
+    label: "Free Home Valuation",
+    lead: "What's your home",
+    accent: "worth?",
+    body: "Get a professional home valuation today, based on recent sales near you. Thinking of renting it out instead? I'll price that too.",
+    interest: "Get a home valuation",
+    cta: "Get My Free Valuation",
+  },
+  faq: {
+    label: "Questions",
+    heading: "Good questions,",
+    headingAccent: "straight answers.",
+    items: [
+      {
+        q: "Is the first consultation really free?",
+        a: "Yes. Your first consultation is free and comes with no obligation. We'll talk through your goals and I'll tell you honestly what I think your next step should be.",
+      },
+      {
+        q: "Which areas do you cover?",
+        a: "I'm licensed across Massachusetts and work out of Taunton. Most of my clients are in Taunton, Bristol County, Plainville, Dorchester and Boston, but I can help anywhere in the state.",
+      },
+      {
+        q: "Can you help me buy if I live out of state?",
+        a: "Yes. I offer video walk-throughs for out-of-town buyers and coordinate with your lender, attorney and inspector so you can buy with confidence from a distance.",
+      },
+      {
+        q: "Do you work with multifamily investors?",
+        a: "Yes. I review rent rolls, expenses, cap rate, cash flow and lead paint compliance before you make an offer. Join my investor list to hear about new opportunities first.",
+      },
+      {
+        q: "I'm a landlord. Can you find a tenant for my unit?",
+        a: "Yes. I'll price the rent, market the unit, run the showings and screen applicants, then prepare the lease for a qualified tenant.",
+      },
+      {
+        q: "How quickly will you get back to me?",
+        a: "Within one business day. For anything urgent, call or text me at 857-287-7265.",
+      },
+    ],
+  },
 }

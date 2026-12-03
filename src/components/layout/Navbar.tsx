@@ -2,6 +2,8 @@
 
 import * as React from "react"
 import Image from "next/image"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
 import { ButtonLink } from "@/components/ui/Button"
@@ -11,6 +13,7 @@ import { cn } from "@/lib/utils"
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false)
   const [scrolled, setScrolled] = React.useState(false)
+  const pathname = usePathname()
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30)
@@ -30,7 +33,7 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-5 md:px-10">
-        <a href="#top" aria-label="Kaidy Forbes, REALTOR. Back to top" className="shrink-0">
+        <Link href="/" aria-label="Kaidy Forbes, REALTOR. Home" className="shrink-0">
           <Image
             src="/images/kaidy-forbes-logo-dark.png"
             alt="Kaidy Forbes, REALTOR"
@@ -39,22 +42,29 @@ export function Navbar() {
             preload
             className={cn("w-auto transition-all duration-500", scrolled ? "h-10" : "h-12 md:h-14")}
           />
-        </a>
+        </Link>
 
         <nav className="hidden lg:flex items-center gap-10" aria-label="Main">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="link-underline pb-1 text-[12px] font-semibold uppercase tracking-[0.22em] text-ink/80 hover:text-ink"
-            >
-              {link.name}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const active = link.href === pathname
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "link-underline pb-1 text-[12px] font-semibold uppercase tracking-[0.22em] hover:text-ink",
+                  active ? "bg-size-[100%_1px] text-ink" : "text-ink/80"
+                )}
+              >
+                {link.name}
+              </Link>
+            )
+          })}
         </nav>
 
         <div className="hidden lg:flex items-center gap-7">
-          <a href={SITE.phoneHref} className="link-underline pb-1 text-sm font-semibold tracking-wide">
+          <a href={SITE.phoneHref} className="link-underline hidden pb-1 text-sm font-semibold tracking-wide xl:inline">
             {SITE.phone}
           </a>
           <ButtonLink href="#contact" className="px-6 py-3">
@@ -82,17 +92,22 @@ export function Navbar() {
           >
             <div className="mx-auto max-w-[1400px] px-5 pt-6 pb-8 flex flex-col">
               {NAV_LINKS.map((link, i) => (
-                <motion.a
+                <motion.div
                   key={link.name}
-                  href={link.href}
                   initial={{ y: 12, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.05 * i }}
-                  className="font-display text-3xl py-3 border-b border-hairline"
-                  onClick={() => setIsOpen(false)}
+                  className="border-b border-hairline"
                 >
-                  {link.name}
-                </motion.a>
+                  <Link
+                    href={link.href}
+                    aria-current={link.href === pathname ? "page" : undefined}
+                    className={cn("block py-3 font-display text-3xl", link.href === pathname && "italic text-brass")}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.name}
+                  </Link>
+                </motion.div>
               ))}
               <ButtonLink href={SITE.phoneHref} className="mt-6 w-full" onClick={() => setIsOpen(false)}>
                 Call {SITE.phone}

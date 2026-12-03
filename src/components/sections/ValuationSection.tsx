@@ -28,8 +28,8 @@ export function ValuationSection() {
       <div className="relative mx-auto max-w-[1400px] px-5 md:px-10">
         <Reveal y={50} className="max-w-xl bg-white p-8 md:p-14">
           <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-brass">Free home valuation</p>
-          <h2 id="valuation-heading" className="mt-5 font-display text-4xl font-light leading-[1.05] md:text-6xl">
-            What&apos;s your home <em className="text-brass">worth today?</em>
+          <h2 id="valuation-heading" className="mt-5 mood-heading text-4xl md:text-5xl">
+            What&apos;s your home <em className="mood-accent text-gold-foil">worth today?</em>
           </h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">{VALUATION.body}</p>
           <Button onClick={go} showArrow className="mt-9">

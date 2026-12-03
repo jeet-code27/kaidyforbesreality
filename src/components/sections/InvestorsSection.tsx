@@ -33,8 +33,8 @@ export function InvestorsSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
             <SectionLabel index="04">{INVESTORS.label}</SectionLabel>
-            <h2 className="mt-6 font-display text-5xl font-light leading-[1.02] md:text-7xl">
-              {INVESTORS.heading} <em className="text-brass">{INVESTORS.headingAccent}</em>
+            <h2 className="mt-6 mood-heading text-4xl sm:text-5xl xl:text-6xl">
+              {INVESTORS.heading} <em className="mood-accent text-gold-foil">{INVESTORS.headingAccent}</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col justify-end gap-8 lg:col-span-5 lg:col-start-8">

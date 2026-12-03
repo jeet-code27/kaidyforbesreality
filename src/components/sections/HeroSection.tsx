@@ -8,6 +8,7 @@ import { Button, ButtonLink } from "@/components/ui/Button"
 import { FEATURED_LISTING, HERO, HIGHLIGHTS } from "@/data/content"
 import { selectInterest } from "@/lib/interest"
 import { cn } from "@/lib/utils"
+import { GoldArc } from "@/components/ui/GoldArc"
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -46,25 +47,30 @@ export function HeroSection() {
     <section ref={ref} id="top" className="relative bg-white">
       <div className="grid min-h-[100svh] grid-cols-1 lg:grid-cols-12">
         {/* Copy column */}
-        <div className="relative flex flex-col justify-center px-5 pb-14 pt-32 md:px-10 lg:col-span-6 lg:pb-16 lg:pl-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))] lg:pr-14 lg:pt-36">
+        <div className="relative flex flex-col justify-center overflow-hidden bg-navy px-5 pb-14 pt-32 text-white md:px-10 lg:col-span-6 lg:pb-16 lg:pl-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))] lg:pr-14 lg:pt-36">
+          {/* Mood-board backdrop: soft light and gold rings */}
+          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_10%_0%,var(--navy-soft),transparent_60%)]" />
+          <GoldArc className="-bottom-64 -left-48 h-[30rem] w-[30rem] opacity-50" />
+          <GoldArc className="-right-56 top-24 h-[22rem] w-[22rem] opacity-30" />
+
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.3 }}
-            className="mb-8 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-muted-foreground"
+            className="relative mb-8 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-gold-light"
           >
             <motion.span
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 1, ease, delay: 0.4 }}
-              className="h-px w-12 origin-left bg-brass"
+              className="h-px w-12 origin-left bg-gold"
             />
             {HERO.badge}
           </motion.p>
 
-          <h1 className="font-display font-light leading-[0.92] tracking-[-0.01em] text-[4rem] sm:text-[5.5rem] xl:text-[7.25rem]">
+          <h1 className="relative font-display font-light leading-[0.92] tracking-[-0.01em] text-[4rem] sm:text-[5.5rem] xl:text-[7.25rem]">
             <Line delay={0.35}>Kaidy</Line>
-            <Line delay={0.5} className="italic text-brass">
+            <Line delay={0.5} className="text-gold-foil pr-[0.08em] font-medium italic">
               Forbes
             </Line>
           </h1>
@@ -73,7 +79,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease, delay: 0.9 }}
-            className="mt-6 font-display text-2xl text-ink/85 md:text-3xl"
+            className="relative mt-6 font-body text-xl font-semibold tracking-[-0.01em] text-white md:text-2xl"
           >
             {HERO.h1} {HERO.h1Accent}
           </motion.p>
@@ -82,7 +88,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease, delay: 1.0 }}
-            className="mt-5 max-w-lg leading-relaxed text-muted-foreground"
+            className="relative mt-5 max-w-lg leading-relaxed text-white/70"
           >
             {HERO.body}
           </motion.p>
@@ -91,12 +97,12 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease, delay: 1.1 }}
-            className="mt-9 flex flex-wrap items-center gap-6"
+            className="relative mt-9 flex flex-wrap items-center gap-5"
           >
-            <ButtonLink href={HERO.ctaPrimary.href} showArrow>
+            <ButtonLink href={HERO.ctaPrimary.href} variant="gold" showArrow>
               {HERO.ctaPrimary.label}
             </ButtonLink>
-            <ButtonLink href={HERO.ctaSecondary.href} variant="text">
+            <ButtonLink href={HERO.ctaSecondary.href} variant="outlineLight">
               {HERO.ctaSecondary.label}
             </ButtonLink>
           </motion.div>
@@ -106,7 +112,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease, delay: 1.25 }}
-            className="mt-12 max-w-xl border-t border-hairline pt-6"
+            className="relative mt-12 max-w-xl border-t border-white/15 pt-6"
           >
             <div className="flex gap-7" role="tablist" aria-label="What are you looking to do?">
               {HERO.intents.map((t) => {
@@ -119,29 +125,29 @@ export function HeroSection() {
                     onClick={() => setTab(t)}
                     className={cn(
                       "relative pb-2 text-[12px] font-semibold uppercase tracking-[0.22em] transition-colors",
-                      active ? "text-ink" : "text-muted-foreground hover:text-ink"
+                      active ? "text-white" : "text-white/55 hover:text-white"
                     )}
                   >
                     {t.label}
-                    {active && <motion.span layoutId="hero-tab" className="absolute inset-x-0 bottom-0 h-px bg-brass" />}
+                    {active && <motion.span layoutId="hero-tab" className="absolute inset-x-0 bottom-0 h-px bg-gold" />}
                   </button>
                 )
               })}
             </div>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <label className="flex flex-1 items-center border-b border-ink/30 focus-within:border-ink">
+              <label className="flex flex-1 items-center border-b border-white/30 focus-within:border-gold">
                 <span className="sr-only">Area</span>
                 <select
                   value={area}
                   onChange={(e) => setArea(e.target.value)}
-                  className="w-full bg-transparent py-3 font-display text-xl outline-none"
+                  className="w-full bg-transparent py-3 font-display text-xl text-white outline-none [&>option]:text-ink"
                 >
                   {HERO.areas.map((a) => (
                     <option key={a}>{a}</option>
                   ))}
                 </select>
               </label>
-              <Button onClick={start} showArrow className="px-6 py-3.5">
+              <Button onClick={start} variant="gold" showArrow className="px-6 py-3.5">
                 {tab.cta}
               </Button>
             </div>

@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { FOOTER, NAV_LINKS, SITE } from "@/data/content"
 
 export function Footer() {
@@ -19,9 +20,9 @@ export function Footer() {
             <ul className="flex flex-col gap-3">
               {NAV_LINKS.map((l) => (
                 <li key={l.name}>
-                  <a href={l.href} className="link-underline text-white/75 hover:text-white">
+                  <Link href={l.href} className="link-underline text-white/75 hover:text-white">
                     {l.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
