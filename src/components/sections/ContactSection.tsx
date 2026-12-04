@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button"
 import { CONTACT, SITE } from "@/data/content"
 import { INTEREST_EVENT } from "@/lib/interest"
 import { cn } from "@/lib/utils"
+import { submitLead } from "@/lib/submit-lead"
 
 const fieldCls =
   "w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-lg outline-none transition-colors focus:border-ink placeholder:text-muted-foreground/50"
@@ -16,6 +17,8 @@ export function ContactSection() {
   const [sent, setSent] = React.useState(false)
   const [interest, setInterest] = React.useState<string>(CONTACT.interests[0])
   const [flash, setFlash] = React.useState(false)
+  const [sending, setSending] = React.useState(false)
+  const [error, setError] = React.useState<string | null>(null)
 
   React.useEffect(() => {
     const onInterest = (e: Event) => {
@@ -27,21 +30,28 @@ export function ContactSection() {
     return () => window.removeEventListener(INTEREST_EVENT, onInterest)
   }, [])
 
-  // No email backend yet: open the visitor's mail app with the enquiry filled in.
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const d = new FormData(e.currentTarget)
-    const subject = `Website enquiry: ${d.get("interest")}`
-    const body = [
-      `Name: ${d.get("name")}`,
-      `Phone: ${d.get("phone")}`,
-      `Email: ${d.get("email")}`,
-      `Looking to: ${d.get("interest")}`,
-      "",
-      String(d.get("message") || ""),
-    ].join("\n")
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    const form = e.currentTarget
+    const d = new FormData(form)
+    const get = (k: string) => String(d.get(k) ?? "")
+    setSending(true)
+    setError(null)
+    const err = await submitLead({
+      type: "contact",
+      name: get("name"),
+      email: get("email"),
+      phone: get("phone"),
+      website: get("website"),
+      details: [
+        ["Looking to", get("interest")],
+        ["Message", get("message")],
+      ],
+    })
+    setSending(false)
+    if (err) return setError(err)
     setSent(true)
+    form.reset()
   }
 
   const details = [
@@ -81,11 +91,13 @@ export function ContactSection() {
         </div>
 
         <Reveal delay={0.1} className="lg:col-span-7">
-          <form onSubmit={onSubmit} className="flex flex-col gap-8 bg-stone p-7 md:p-12">
+          <form onSubmit={onSubmit} className="relative flex flex-col gap-8 bg-stone p-7 md:p-12">
             <div>
               <h3 className="font-display text-4xl font-light">Send Kaidy a message</h3>
               <p className="mt-1 text-sm text-muted-foreground">She replies within one business day.</p>
             </div>
+            {/* Hidden from people; catches spam bots that fill every field. */}
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
               <label className={labelCls}>
                 Full name
@@ -123,11 +135,11 @@ export function ContactSection() {
               />
             </label>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <Button type="submit" showArrow>
-                Send Message
+              <Button type="submit" showArrow disabled={sending}>
+                {sending ? "Sending..." : "Send Message"}
               </Button>
-              <p className="text-sm text-muted-foreground" aria-live="polite">
-                {sent ? "Your email app should open with your message ready to send." : CONTACT.note}
+              <p className={cn("text-sm", error ? "font-medium text-[#B3261E]" : sent ? "font-medium text-navy" : "text-muted-foreground")} aria-live="polite">
+                {error ?? (sent ? "Thank you! Your message is on its way. Check your inbox for a confirmation." : CONTACT.note)}
               </p>
             </div>
           </form>

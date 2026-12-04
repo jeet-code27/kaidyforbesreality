@@ -21,6 +21,7 @@ import {
 } from "lucide-react"
 import { HOME_VALUE, SITE } from "@/data/content"
 import { cn } from "@/lib/utils"
+import { submitLead } from "@/lib/submit-lead"
 
 /* ------------------------------------------------------------------ */
 /* State                                                               */
@@ -142,6 +143,8 @@ export function ValuationWizard() {
   const firstRender = React.useRef(true)
 
   const [loaded, setLoaded] = React.useState(false)
+  const [sending, setSending] = React.useState(false)
+  const honeypot = React.useRef<HTMLInputElement>(null)
 
   // Pick up where the visitor left off (after hydration, so server and client markup match).
   React.useEffect(() => {
@@ -185,6 +188,7 @@ export function ValuationWizard() {
   }
 
   function next() {
+    if (sending) return
     const err = validate(step, a)
     if (err) return setError(err)
     if (step < STEPS.length - 1) go(step + 1)
@@ -204,26 +208,28 @@ export function ValuationWizard() {
     }, 280)
   }
 
-  // No email backend yet: open the visitor's mail app with every answer filled in.
-  function submit() {
-    const lines = [
-      `Name: ${a.name}`,
-      `Email: ${a.email || "-"}`,
-      `Phone: ${a.phone || "-"}`,
-      `Preferred contact: ${a.method}`,
-      "",
-      `Property: ${addressLine(a)}`,
-      `Type: ${a.type}`,
-      `Size: ${sizeLine(a)}`,
-      `Condition: ${a.condition}`,
-      `Upgrades: ${a.upgrades.length ? a.upgrades.join(", ") : "None listed"}`,
-      "",
-      `Wants to know: ${a.goal}`,
-      `Timeline: ${a.timeline}`,
-      a.notes ? `\nNotes: ${a.notes}` : "",
-    ]
-    const subject = `Home valuation request: ${addressLine(a)}`
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`
+  async function submit() {
+    setSending(true)
+    const err = await submitLead({
+      type: "valuation",
+      name: a.name,
+      email: a.email,
+      phone: a.phone,
+      website: honeypot.current?.value ?? "",
+      details: [
+        ["Property", addressLine(a)],
+        ["Type", a.type],
+        ["Size", sizeLine(a)],
+        ["Condition", a.condition],
+        ["Upgrades", a.upgrades.length ? a.upgrades.join(", ") : "None listed"],
+        ["Wants to know", a.goal],
+        ["Timeline", a.timeline],
+        ["Preferred contact", a.method],
+        ["Notes", a.notes],
+      ],
+    })
+    setSending(false)
+    if (err) return setError(err)
     setSent(true)
     try {
       localStorage.removeItem(STORAGE_KEY)
@@ -316,6 +322,7 @@ export function ValuationWizard() {
                 {STEPS[step].title}
               </h2>
 
+              <input ref={honeypot} type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
               <div className="mt-6 min-h-[17rem]">
                 <StepBody step={STEPS[step].id} a={a} set={set} pick={pickAndAdvance} go={go} />
               </div>
@@ -341,11 +348,12 @@ export function ValuationWizard() {
                 )}
                 <button
                   type="submit"
-                  className="group relative inline-flex items-center gap-3 overflow-hidden whitespace-nowrap bg-navy px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.2em] text-white transition-shadow hover:shadow-[0_18px_40px_-18px_rgba(201,161,90,0.9)]"
+                  disabled={sending}
+                  className="group relative disabled:cursor-wait disabled:opacity-70 inline-flex items-center gap-3 overflow-hidden whitespace-nowrap bg-navy px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.2em] text-white transition-shadow hover:shadow-[0_18px_40px_-18px_rgba(201,161,90,0.9)]"
                 >
                   <span aria-hidden className="absolute inset-0 -translate-x-full bg-gold transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0" />
                   <span className="relative transition-colors duration-500 group-hover:text-navy">
-                    {step === STEPS.length - 1 ? "Get My Valuation" : "Continue"}
+                    {step === STEPS.length - 1 ? (sending ? "Sending..." : "Get My Valuation") : "Continue"}
                   </span>
                   <ArrowRight className="relative h-4 w-4 transition-[transform,color] duration-500 group-hover:translate-x-1 group-hover:text-navy" aria-hidden />
                 </button>
@@ -605,7 +613,7 @@ function Success({ a, headingRef, onRestart }: { a: Answers; headingRef: React.R
         Thank you{first ? `, ${first}` : ""}. <em className="mood-accent text-gold-foil">It&apos;s on its way.</em>
       </h2>
       <p className="mx-auto mt-4 max-w-sm leading-relaxed text-muted-foreground">
-        Your email app should have opened with your details filled in. Hit send, and I&apos;ll reach out within one business day by {a.method.toLowerCase()}.
+        I&apos;ve got your details{a.email ? " and sent a confirmation to your inbox" : ""}. I&apos;ll reach out within one business day by {a.method.toLowerCase()}.
       </p>
       <ol className="mx-auto mt-8 flex max-w-sm flex-col gap-3 text-left">
         {["I review your details and pull nearby sales", "We confirm anything I need to know", `You get your ${a.goal === "Rental price" ? "rent estimate" : a.goal === "Both" ? "sale and rent valuation" : "valuation"}`].map((t, i) => (
@@ -616,7 +624,7 @@ function Success({ a, headingRef, onRestart }: { a: Answers; headingRef: React.R
         ))}
       </ol>
       <p className="mt-8 text-sm text-muted-foreground">
-        Email app didn&apos;t open? Call or text{" "}
+        Need me sooner? Call or text{" "}
         <a href={SITE.phoneHref} className="font-semibold text-navy underline-offset-2 hover:underline">
           {SITE.phone}
         </a>

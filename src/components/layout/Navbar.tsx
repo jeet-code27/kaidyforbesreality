@@ -63,8 +63,8 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-7">
-          <a href={SITE.phoneHref} className="link-underline hidden pb-1 text-sm font-semibold tracking-wide xl:inline">
+        <div className="hidden shrink-0 lg:flex items-center gap-7">
+          <a href={SITE.phoneHref} className="link-underline hidden whitespace-nowrap pb-1 text-sm font-semibold tracking-wide 2xl:inline">
             {SITE.phone}
           </a>
           <ButtonLink href="#contact" className="px-6 py-3">
