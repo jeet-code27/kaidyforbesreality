@@ -92,7 +92,7 @@ function adminMail(lead: LeadForMail) {
     html: layout(
       label,
       `${rows([["Name", lead.name], ["Email", lead.email], ["Phone", lead.phone], ...lead.fields])}
-<p style="margin-top:28px"><a href="${siteUrl()}/admin/leads?id=${esc(lead.id)}" style="display:inline-block;background:#0F1D38;color:#E7CC8F;padding:13px 24px;text-decoration:none;font-size:13px;letter-spacing:2px;font-weight:bold">OPEN IN ADMIN PANEL</a></p>`
+<p style="margin-top:28px"><a href="${siteUrl()}/admin/leads/${esc(lead.id)}" style="display:inline-block;background:#0F1D38;color:#E7CC8F;padding:13px 24px;text-decoration:none;font-size:13px;letter-spacing:2px;font-weight:bold">OPEN IN ADMIN PANEL</a></p>`
     ),
   }
 }

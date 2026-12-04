@@ -69,7 +69,7 @@ export function Dashboard() {
             <ul className="divide-y divide-hairline">
               {leads.items.slice(0, 6).map((l) => (
                 <li key={l.id}>
-                  <Link href={`/admin/leads?id=${l.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-cream/60">
+                  <Link href={`/admin/leads/${l.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-cream/60">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream text-gold-dark">
                       {l.type === "valuation" ? <Home className="h-4 w-4" /> : <MessageSquare className="h-4 w-4" />}
                     </span>
