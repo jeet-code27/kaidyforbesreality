@@ -2,8 +2,6 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Check, Plus } from "lucide-react"
-import { Navbar } from "@/components/layout/Navbar"
-import { Footer } from "@/components/layout/Footer"
 import { PageHero } from "@/components/sections/PageHero"
 import { ContactSection } from "@/components/sections/ContactSection"
 import { Reveal } from "@/components/ui/Reveal"
@@ -46,85 +44,81 @@ const faqJsonLd = {
 export default function ServicesPage() {
   return (
     <>
-      <Navbar />
-      <main className="flex-1 overflow-x-clip">
-        <PageHero
-          crumb="Services"
-          eyebrow={hero.eyebrow}
-          title={<MoodTitle as="h1" size="xl" tone="light" lead={hero.lead} accent={hero.accent} tail={hero.tail} />}
-          aside={<ServiceIndex />}
-        >
-          <ul className="flex flex-col gap-1 text-xl font-medium text-white md:text-2xl">
-            {hero.pillars.map((p) => (
-              <li key={p}>{p}</li>
+      <PageHero
+        crumb="Services"
+        eyebrow={hero.eyebrow}
+        title={<MoodTitle as="h1" size="xl" tone="light" lead={hero.lead} accent={hero.accent} tail={hero.tail} />}
+        aside={<ServiceIndex />}
+      >
+        <ul className="flex flex-col gap-1 text-xl font-medium text-white md:text-2xl">
+          {hero.pillars.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+        <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70">{hero.body}</p>
+      </PageHero>
+
+      {details.map((d, i) => (
+        <ServiceBlock key={d.slug} d={d} tone={TONES[i]} />
+      ))}
+
+      {/* Free valuation */}
+      <section id={valuation.slug} className="relative scroll-mt-24 overflow-hidden bg-navy-deep py-24 text-white md:py-32">
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_100%,var(--navy-soft),transparent_60%)]" />
+        <GoldArc className="-right-32 -top-48 h-[36rem] w-[36rem] opacity-60" />
+        <GoldArc variant="disc" className="-bottom-28 -left-28 h-64 w-64" />
+        <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 px-5 md:px-10 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <Eyebrow tone="light">
+              {valuation.n} · {valuation.label}
+            </Eyebrow>
+            <MoodTitle className="mt-6" tone="light" lead={valuation.lead} accent={valuation.accent} />
+            <GoldRule className="mt-8" />
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/75">{valuation.body}</p>
+          </Reveal>
+          <Reveal delay={0.1} className="flex lg:col-span-5 lg:justify-end">
+            <ButtonLink href="/home-value" variant="gold" showArrow>
+              {valuation.cta}
+            </ButtonLink>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-white py-24 md:py-32">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-5 md:px-10 lg:grid-cols-12 lg:gap-20">
+          <Reveal className="lg:col-span-4">
+            <Eyebrow>{faq.label}</Eyebrow>
+            <MoodTitle className="mt-6" lead={faq.heading} accent={faq.headingAccent} />
+            <GoldRule className="mt-8" />
+            <p className="mt-8 leading-relaxed text-muted-foreground">
+              Something else on your mind? Call or text{" "}
+              <a href={SITE.phoneHref} className="link-underline font-semibold text-navy">
+                {SITE.phone}
+              </a>
+              .
+            </p>
+          </Reveal>
+          <div className="border-t border-navy lg:col-span-8">
+            {faq.items.map((f, i) => (
+              <Reveal key={f.q} delay={0.04 * i}>
+                <details className="group border-b border-hairline">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-body text-lg font-semibold text-navy md:text-xl [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/50 text-gold-dark transition-all duration-300 group-open:rotate-45 group-open:bg-navy group-open:text-gold-light">
+                      <Plus className="h-4 w-4" aria-hidden />
+                    </span>
+                  </summary>
+                  <p className="max-w-2xl pb-7 leading-relaxed text-muted-foreground">{f.a}</p>
+                </details>
+              </Reveal>
             ))}
-          </ul>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70">{hero.body}</p>
-        </PageHero>
-
-        {details.map((d, i) => (
-          <ServiceBlock key={d.slug} d={d} tone={TONES[i]} />
-        ))}
-
-        {/* Free valuation */}
-        <section id={valuation.slug} className="relative scroll-mt-24 overflow-hidden bg-navy-deep py-24 text-white md:py-32">
-          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_100%,var(--navy-soft),transparent_60%)]" />
-          <GoldArc className="-right-32 -top-48 h-[36rem] w-[36rem] opacity-60" />
-          <GoldArc variant="disc" className="-bottom-28 -left-28 h-64 w-64" />
-          <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 px-5 md:px-10 lg:grid-cols-12">
-            <Reveal className="lg:col-span-7">
-              <Eyebrow tone="light">
-                {valuation.n} · {valuation.label}
-              </Eyebrow>
-              <MoodTitle className="mt-6" tone="light" lead={valuation.lead} accent={valuation.accent} />
-              <GoldRule className="mt-8" />
-              <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/75">{valuation.body}</p>
-            </Reveal>
-            <Reveal delay={0.1} className="flex lg:col-span-5 lg:justify-end">
-              <ButtonLink href="/home-value" variant="gold" showArrow>
-                {valuation.cta}
-              </ButtonLink>
-            </Reveal>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* FAQ */}
-        <section className="bg-white py-24 md:py-32">
-          <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-5 md:px-10 lg:grid-cols-12 lg:gap-20">
-            <Reveal className="lg:col-span-4">
-              <Eyebrow>{faq.label}</Eyebrow>
-              <MoodTitle className="mt-6" lead={faq.heading} accent={faq.headingAccent} />
-              <GoldRule className="mt-8" />
-              <p className="mt-8 leading-relaxed text-muted-foreground">
-                Something else on your mind? Call or text{" "}
-                <a href={SITE.phoneHref} className="link-underline font-semibold text-navy">
-                  {SITE.phone}
-                </a>
-                .
-              </p>
-            </Reveal>
-            <div className="border-t border-navy lg:col-span-8">
-              {faq.items.map((f, i) => (
-                <Reveal key={f.q} delay={0.04 * i}>
-                  <details className="group border-b border-hairline">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-body text-lg font-semibold text-navy md:text-xl [&::-webkit-details-marker]:hidden">
-                      {f.q}
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/50 text-gold-dark transition-all duration-300 group-open:rotate-45 group-open:bg-navy group-open:text-gold-light">
-                        <Plus className="h-4 w-4" aria-hidden />
-                      </span>
-                    </summary>
-                    <p className="max-w-2xl pb-7 leading-relaxed text-muted-foreground">{f.a}</p>
-                  </details>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <ContactSection />
-      </main>
-      <Footer />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <ContactSection />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
     </>
   )
 }

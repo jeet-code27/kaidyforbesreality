@@ -4,8 +4,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ChevronRight, Plus } from "lucide-react"
-import { Navbar } from "@/components/layout/Navbar"
-import { Footer } from "@/components/layout/Footer"
 import { ContactSection } from "@/components/sections/ContactSection"
 import { PostCard, fmtPostDate } from "@/components/blog/PostCard"
 import { ButtonLink } from "@/components/ui/Button"
@@ -54,14 +52,10 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
 export default function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
   return (
     <>
-      <Navbar />
-      <main className="flex-1 overflow-x-clip">
-        <Suspense fallback={<ArticleSkeleton />}>
-          <Article params={params} />
-        </Suspense>
-        <ContactSection />
-      </main>
-      <Footer />
+      <Suspense fallback={<ArticleSkeleton />}>
+        <Article params={params} />
+      </Suspense>
+      <ContactSection />
     </>
   )
 }

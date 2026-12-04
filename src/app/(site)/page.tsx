@@ -1,5 +1,3 @@
-import { Navbar } from "@/components/layout/Navbar"
-import { Footer } from "@/components/layout/Footer"
 import { HeroSection } from "@/components/sections/HeroSection"
 import { MarqueeStrip } from "@/components/sections/MarqueeStrip"
 import { AboutSection } from "@/components/sections/AboutSection"
@@ -13,19 +11,15 @@ import { ContactSection } from "@/components/sections/ContactSection"
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <main className="flex-1 overflow-x-clip">
-        <HeroSection />
-        <AboutSection />
-        <ListingsSection />
-        <ServicesSection />
-        <InvestorsSection />
-        <MarqueeStrip />
-        <AreasSection />
-        <ValuationSection />
-        <ContactSection />
-      </main>
-      <Footer />
+      <HeroSection />
+      <AboutSection />
+      <ListingsSection />
+      <ServicesSection />
+      <InvestorsSection />
+      <MarqueeStrip />
+      <AreasSection />
+      <ValuationSection />
+      <ContactSection />
     </>
   )
 }
