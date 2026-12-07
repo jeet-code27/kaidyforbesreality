@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { FloatingCall } from "@/components/ui/FloatingCall";
+import { SITE } from "@/data/content";
 
 const display = Cormorant_Garamond({
   variable: "--font-display-family",
@@ -20,7 +21,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kaidyforbesreality.vercel.app"),
+  metadataBase: new URL(SITE.url),
   title: {
     default: "Kaidy Forbes | REALTOR® in Massachusetts · Keller Williams Elite",
     template: "%s | Kaidy Forbes Realty",

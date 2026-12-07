@@ -5,7 +5,7 @@ import { SITE } from "@/data/content"
 const g = globalThis as unknown as { _kfMailer?: Transporter }
 
 export function siteUrl() {
-  return (process.env.SITE_URL || "https://kaidyforbesreality.vercel.app").replace(/\/$/, "")
+  return (process.env.SITE_URL || SITE.url).replace(/\/$/, "")
 }
 
 function transporter() {

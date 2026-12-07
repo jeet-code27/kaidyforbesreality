@@ -1,6 +1,6 @@
 import { SITE } from "@/data/content"
 
-export const SITE_URL = "https://kaidyforbesreality.vercel.app"
+export const SITE_URL = SITE.url
 
 export type SchemaPost = {
   title: string

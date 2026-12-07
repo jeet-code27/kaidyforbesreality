@@ -673,7 +673,7 @@ function SeoCard({ post, set }: { post: Post; set: SetFn }) {
       <p className="mt-1 text-xs text-muted-foreground">How this post appears on Google and when shared.</p>
 
       <div className="mt-5 rounded-lg border border-hairline bg-white p-4">
-        <p className="text-xs text-[#4D5156]">kaidyforbesreality.vercel.app › blog › {post.slug || "url-slug"}</p>
+        <p className="text-xs text-[#4D5156]">{SITE_URL.replace("https://", "")} › blog › {post.slug || "url-slug"}</p>
         <p className="mt-1 truncate text-lg text-[#1A0DAB]">{title.length > 60 ? title.slice(0, 60) + "..." : title}</p>
         <p className="mt-1 line-clamp-2 text-sm text-[#4D5156]">{desc}</p>
       </div>

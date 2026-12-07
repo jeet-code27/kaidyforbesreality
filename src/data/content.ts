@@ -15,7 +15,7 @@ export const SITE = {
     street: "25 Messenger Street, 2nd Floor",
     city: "Plainville, MA 02762",
   },
-  url: "https://kaidyforbesrealty.com",
+  url: "https://www.kaidyforbesreality.com",
 }
 
 export const NAV_LINKS = [
