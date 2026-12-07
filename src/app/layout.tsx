@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { FloatingCall } from "@/components/ui/FloatingCall";
 import { SITE } from "@/data/content";
+import { Analytics } from "@vercel/analytics/next";
 
 const display = Cormorant_Garamond({
   variable: "--font-display-family",
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         {children}
         <FloatingCall />
+        <Analytics />
       </body>
     </html>
   );
