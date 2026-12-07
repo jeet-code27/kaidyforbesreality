@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     "Boston investment property",
     "Massachusetts rentals",
   ],
+  appleWebApp: { title: "kaidyforbesreality.com" },
   openGraph: {
     type: "website",
     locale: "en_US",
