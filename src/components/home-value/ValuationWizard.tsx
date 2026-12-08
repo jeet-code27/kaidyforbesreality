@@ -22,6 +22,7 @@ import {
 import { HOME_VALUE, SITE } from "@/data/content"
 import { cn } from "@/lib/utils"
 import { submitLead } from "@/lib/submit-lead"
+import { FormConsent } from "@/components/legal/FormConsent"
 
 /* ------------------------------------------------------------------ */
 /* State                                                               */
@@ -343,7 +344,7 @@ export function ValuationWizard() {
                   </button>
                 ) : (
                   <span className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <Lock className="h-3.5 w-3.5" aria-hidden /> Private. Sent only to Kaidy.
+                    <Lock className="h-3.5 w-3.5" aria-hidden /> Private. Used only for your valuation. Never sold.
                   </span>
                 )}
                 <button
@@ -358,6 +359,7 @@ export function ValuationWizard() {
                   <ArrowRight className="relative h-4 w-4 transition-[transform,color] duration-500 group-hover:translate-x-1 group-hover:text-navy" aria-hidden />
                 </button>
               </div>
+              {step === STEPS.length - 1 && <FormConsent className="mt-4" />}
             </motion.form>
           )}
         </AnimatePresence>

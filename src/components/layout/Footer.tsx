@@ -52,12 +52,20 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/45 md:flex-row">
+        <div className="mt-16 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/45 lg:flex-row lg:items-center">
           <p>
-            © 2026 {SITE.name} · {SITE.brokerage}
+            © 2026 {SITE.name} · {SITE.brokerage} · {SITE.agent}, MA Real Estate License #{SITE.license}
           </p>
-          <p>{FOOTER.disclaimer}</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/privacy-policy" className="link-underline hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="link-underline hover:text-white">
+              Terms &amp; Conditions
+            </Link>
+          </p>
         </div>
+        <p className="mt-3 text-xs text-white/45">{FOOTER.disclaimer}</p>
       </div>
     </footer>
   )

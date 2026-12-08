@@ -35,7 +35,7 @@ export default function AboutPage() {
         aside={<PortraitArch />}
       >
         <p className="text-[11px] font-semibold uppercase tracking-[0.4em] text-white/70">
-          {SITE.title} · {SITE.brokerage}
+          {SITE.title} · {SITE.brokerage} · MA License #{SITE.license}
         </p>
         <p className="mt-6 max-w-md text-lg leading-relaxed text-white/75">{hero.body}</p>
         <div className="mt-10 flex flex-wrap items-center gap-5">

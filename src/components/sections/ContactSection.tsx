@@ -8,6 +8,7 @@ import { CONTACT, SITE } from "@/data/content"
 import { INTEREST_EVENT } from "@/lib/interest"
 import { cn } from "@/lib/utils"
 import { submitLead } from "@/lib/submit-lead"
+import { FormConsent } from "@/components/legal/FormConsent"
 
 const fieldCls =
   "w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-lg outline-none transition-colors focus:border-ink placeholder:text-muted-foreground/50"
@@ -142,6 +143,7 @@ export function ContactSection() {
                 {error ?? (sent ? "Thank you! Your message is on its way. Check your inbox for a confirmation." : CONTACT.note)}
               </p>
             </div>
+            <FormConsent />
           </form>
         </Reveal>
       </div>

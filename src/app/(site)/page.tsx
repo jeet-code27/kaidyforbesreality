@@ -25,6 +25,13 @@ const schema = {
       name: SITE.agent,
       alternateName: SITE.name,
       jobTitle: SITE.title,
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "license",
+        name: "Massachusetts Real Estate Salesperson License",
+        identifier: SITE.license,
+        recognizedBy: { "@type": "GovernmentOrganization", name: "Massachusetts Board of Registration of Real Estate Brokers and Salespersons" },
+      },
       url: SITE.url,
       image: `${SITE.url}/images/kaidy-forbes-portrait-suit.webp`,
       logo: `${SITE.url}/images/kaidy-forbes-logo-dark.png`,

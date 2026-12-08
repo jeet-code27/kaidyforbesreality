@@ -17,6 +17,7 @@ export async function GET() {
 
 ## Contact
 - Agent: ${SITE.agent}, ${SITE.title}
+- Massachusetts real estate salesperson license: #${SITE.license}
 - Brokerage: ${SITE.brokerage}, ${SITE.office.street}, ${SITE.office.city}
 - Phone / text: ${SITE.phone}
 - Email: ${SITE.email}
@@ -50,6 +51,8 @@ ${posts.map((p) => `- [${p.title}](${u(`/blog/${p.slug}`)})${p.excerpt ? `: ${p.
 ${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 
 ## Optional
+- [Privacy Policy](${u("/privacy-policy")}): How personal information from the site, calls and texts is used and protected.
+- [Terms and Conditions](${u("/terms")}): Site terms, listing, valuation and investment disclaimers, and fair housing statement.
 - [Sitemap](${u("/sitemap.xml")})
 `
 

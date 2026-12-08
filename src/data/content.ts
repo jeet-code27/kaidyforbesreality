@@ -16,6 +16,7 @@ export const SITE = {
     city: "Plainville, MA 02762",
   },
   url: "https://www.kaidyforbesreality.com",
+  license: "9630924",
 }
 
 export const NAV_LINKS = [
